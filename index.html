@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geek Marketing</title>
-<meta name="description" content="Geek Marketing runs AI-assisted Facebook and Instagram marketing and Meta ads for local campaigns and small businesses. You approve every post from your phone.">
+<meta name="description" content="Geek Marketing runs Facebook and Instagram ads and social media for small businesses and local campaigns. You approve every post before it goes live.">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Dark studio look: near-black ground, slow gold silk glow, huge tight sans headline,
-   serif section titles with an italic gold word, frosted glass cards, pill buttons. */
+/* Gold and black. Big clear headline, big clickable cards, one service per page. */
 :root{
-  --bg:#0A0A0C;--ink:#F4F1EA;--mute:#A9A498;--dim:#77736a;
+  --bg:#0A0A0C;--bg2:#121215;--card:#16161A;--card2:#1C1C21;--line:#2A2A30;
+  --ink:#F5F2EA;--mute:#B3AEA2;--dim:#7E796E;
   --gold:#D4AF37;--gold2:#F0D27A;--goldd:#9C7B1C;
-  --glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--line:rgba(255,255,255,.11);
   --sans:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
-  --serif:"Instrument Serif",ui-serif,Georgia,serif;
-  --r:22px;--pad:clamp(20px,5vw,72px);
+  --pad:clamp(20px,5vw,72px);--r:20px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -27,266 +25,171 @@ a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
-
-/* background silk */
-.silk{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#17140c 0%,#0A0A0C 60%)}
-.silk i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen;animation:drift 26s ease-in-out infinite alternate}
-.silk i:nth-child(1){width:70vw;height:38vw;left:-15vw;top:8vh;background:linear-gradient(120deg,#6b5214,#D4AF37 60%,transparent);transform:rotate(-18deg)}
-.silk i:nth-child(2){width:60vw;height:30vw;right:-20vw;top:38vh;background:linear-gradient(300deg,#3d2f0b,#b88f26 70%,transparent);animation-duration:32s;opacity:.4}
-.silk i:nth-child(3){width:50vw;height:24vw;left:20vw;bottom:-12vw;background:#4a3a10;animation-duration:38s;opacity:.35}
-.silk::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px)}
-@keyframes drift{0%{translate:0 0;rotate:0deg}100%{translate:8vw -6vh;rotate:12deg}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
 
 /* nav */
-header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.solid{background:rgba(10,10,12,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad)}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;letter-spacing:-.04em}
-.brand img{width:34px;height:30px}
-.brand b{color:var(--gold)}
-.links{display:flex;gap:30px;list-style:none;font-size:14px;color:var(--mute)}
-.links a{transition:color .2s}.links a:hover,.links a.on{color:var(--ink)}
-.pill{display:inline-flex;align-items:center;gap:10px;padding:11px 22px;border-radius:999px;font-weight:600;font-size:14.5px;transition:transform .2s,background .2s,border-color .2s}
-.pill:hover{transform:translateY(-1px)}
-.pill.gold{background:var(--gold);color:#141005}
-.pill.gold:hover{background:var(--gold2)}
-.pill.glass{background:var(--glass2);border:1px solid var(--line);backdrop-filter:blur(10px)}
-.pill.glass:hover{border-color:rgba(212,175,55,.5)}
-.pill.ring{border:1px solid rgba(212,175,55,.55);background:rgba(212,175,55,.08)}
-.pill svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
-.mobonly{display:none}
-.menu{display:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line)}
-.menu span{display:block;width:18px;height:2px;margin:4px auto;background:var(--ink);transition:.2s}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.brand img{width:34px;height:30px}.brand b{color:var(--gold)}
+.links{display:flex;align-items:center;gap:6px;list-style:none;font-size:15px;font-weight:500}
+.links>li>a,.links>li>button{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;color:var(--mute);transition:.2s}
+.links>li>a:hover,.links>li>button:hover,.links a.on,.links button.on{color:var(--ink);background:var(--card)}
+.dd{position:relative}
+.dd>button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .2s}
+.dd.open>button svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;padding:8px;border-radius:16px;background:#141417;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:12px 14px;border-radius:10px}
+.ddm a:hover{background:var(--card2)}
+.ddm a b{display:block;font-size:15px}.ddm a span{font-size:13px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15.5px;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#141005}.btn.gold:hover{background:var(--gold2)}
+.btn.line{border:1.5px solid var(--line);background:var(--card)}.btn.line:hover{border-color:var(--gold)}
+.btn.sm{padding:10px 18px;font-size:14.5px}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
+.menu span{display:block;width:18px;height:2px;margin:4px auto;background:var(--ink)}
 
 /* views */
-[data-view]{display:none}
-[data-view].show{display:block;animation:fade .5s ease}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+[data-view]{display:none}[data-view].show{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* hero */
-.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:120px var(--pad) 80px}
-.hero h1{font-size:clamp(46px,7.6vw,112px);line-height:.98;letter-spacing:-.05em;font-weight:800}
-.hero h1 .ln{display:block}
-.hero h1 .g .w{background:linear-gradient(90deg,var(--gold),var(--gold2) 50%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(8px);animation:rise .8s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes rise{to{opacity:1;transform:none;filter:none}}
-.hero p{margin:26px auto 34px;max-width:560px;color:var(--mute);font-size:18px}
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(90px,14vh,150px) var(--pad) clamp(70px,10vh,110px);background:radial-gradient(70% 70% at 50% 0%,rgba(212,175,55,.22),transparent 70%)}
+.hero h1{font-size:clamp(46px,7.4vw,108px);line-height:.98;letter-spacing:-.05em;font-weight:800}
+.hero h1 span{display:block}
+.hero h1 .g{color:var(--gold)}
+.hero p{margin:26px auto 36px;max-width:600px;color:var(--mute);font-size:19px}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.scrollhint{position:absolute;bottom:28px;left:50%;translate:-50% 0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.hero .trust{margin:34px 0 0;max-width:none;font-size:14px;color:var(--dim)}
 
 /* sections */
-section.blk{padding:clamp(80px,12vh,140px) var(--pad)}
-.h2{font-family:var(--serif);font-weight:400;font-size:clamp(38px,5vw,64px);line-height:1.04;letter-spacing:-.01em;text-align:center}
-.h2 em{color:var(--gold2);font-style:italic}
-.lead{color:var(--mute);text-align:center;max-width:620px;margin:16px auto 0;font-size:17px}
-.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.blk{padding:clamp(70px,11vh,120px) 0}
+.blk.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.h2 .g{color:var(--gold)}
+.lead{color:var(--mute);font-size:18px;max-width:640px;margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 
-/* services, scroll-driven */
-.svcwrap{height:360vh;position:relative}
-.svcsticky{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px var(--pad) 60px}
-.svcgrid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(24px,4vw,56px);margin-top:56px;align-items:center;max-width:1240px;margin-inline:auto;width:100%}
-.tabs{list-style:none;display:grid;gap:6px}
-.tabs button{width:100%;text-align:left;display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-radius:14px;font-size:20px;font-weight:600;color:var(--dim);transition:.3s}
-.tabs button small{font-size:11px;color:var(--goldd);font-weight:600}
-.tabs button.on{background:var(--glass2);color:var(--ink);font-family:var(--serif);font-weight:400;font-size:25px;border:1px solid var(--line)}
-.tabs button.on small{color:var(--gold);font-family:var(--sans)}
-.panes{position:relative;min-height:380px}
-.pane{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding:clamp(24px,3vw,40px);opacity:0;transform:translateY(14px) scale(.985);pointer-events:none;transition:opacity .5s,transform .5s}
-.pane.on{opacity:1;transform:none;pointer-events:auto}
-.pane h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.6vw,36px);line-height:1.08;margin-bottom:14px}
-.pane p{color:var(--mute);font-size:15px}
-.more{display:inline-flex;gap:8px;align-items:center;margin-top:18px;color:var(--gold2);font-size:14px;font-weight:600}
-.more::after{content:"\2197"}
-/* pane visuals */
-.mock{border-radius:16px;background:#121214;border:1px solid var(--line);padding:14px;font-size:13px}
-.mock .bar{display:flex;gap:6px;margin-bottom:12px}.mock .bar i{width:8px;height:8px;border-radius:50%;background:#333}
-.ad .img{height:120px;border-radius:10px;background:linear-gradient(135deg,#6b5214,var(--gold) 55%,#f6e2a2);position:relative;overflow:hidden}
-.ad .img::after{content:"Meet the candidate";position:absolute;left:14px;bottom:12px;color:#141005;font-weight:800;font-size:16px;letter-spacing:-.02em}
-.ad .ln{height:8px;border-radius:4px;background:#2b2b2e;margin-top:10px}.ad .ln.s{width:60%}
-.ad .cta{margin-top:12px;padding:8px;border-radius:9px;background:var(--gold);color:#141005;text-align:center;font-weight:700}
-.ad small{display:block;color:var(--dim);font-size:11px;margin-bottom:8px}
-.chips{display:grid;gap:8px}
-.chip{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);font-size:14px}
-.chip i{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;flex:none}
-.chip i::after{content:"";width:8px;height:4px;border-left:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);rotate:-45deg;translate:0 -1px}
-.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.cal div{background:#1a1a1d;border-radius:8px;padding:8px 6px;min-height:72px;font-size:10px;color:var(--dim)}
-.cal div b{display:block;color:var(--mute);margin-bottom:6px}
-.cal span{display:block;height:14px;border-radius:4px;margin-top:4px;background:rgba(212,175,55,.35)}
-.cal span.v{background:rgba(240,210,122,.7)}
-.bub{padding:11px 14px;border-radius:14px;max-width:88%;font-size:13.5px;line-height:1.45}
-.bub.q{background:var(--glass2);border:1px solid var(--line);margin-left:auto}
-.bub.a{background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.4);margin-top:10px}
-.bub.a b{color:var(--gold2)}
-.cap{font-size:11.5px;color:var(--dim);margin-top:10px}
-.phone{width:min(240px,100%);margin:auto;border-radius:30px;padding:12px;background:#111;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.5)}
-.phone .scr{border-radius:20px;background:#17171a;padding:14px;font-size:12.5px}
-.phone .msg{background:#222226;border-radius:12px;padding:10px;margin-top:8px}
-.phone .msg .im{height:70px;border-radius:8px;background:linear-gradient(135deg,#6b5214,var(--gold));margin:8px 0}
-.acts{display:flex;gap:6px;margin-top:10px}
-.acts button{flex:1;padding:8px 2px;border-radius:9px;font-size:11px;font-weight:700;border:1px solid var(--line);background:#2a2a2e;transition:.2s}
-.acts button:first-child{background:var(--gold);color:#141005;border-color:var(--gold)}
-.acts button:hover{filter:brightness(1.12)}
-.state{min-height:18px;margin-top:8px;font-size:11.5px;color:var(--gold2)}
+/* service cards */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.scard{display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
+.scard:hover{transform:translateY(-4px);border-color:var(--gold)}
+.scard .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.scard h3{font-size:24px;letter-spacing:-.03em}
+.scard p{color:var(--mute)}
+.scard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.price{font-weight:800;color:var(--gold2)}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.go::after{content:"\2192";transition:transform .2s}.scard:hover .go::after{transform:translateX(4px)}
 
-/* campaign phases (the "work" section) */
-.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1240px;margin:56px auto 0}
-.phases.three{grid-template-columns:repeat(3,1fr);max-width:1100px}
-.phase{padding:26px;transition:transform .3s,border-color .3s}
-.phase:hover{transform:translateY(-4px);border-color:rgba(212,175,55,.45)}
-.phase .eyebrow{display:block;margin-bottom:12px}
-.phase h3{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.1;margin-bottom:10px}
-.phase p{color:var(--mute);font-size:14.5px}
+/* photo placeholders */
+.ph{position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#1a1a1f 0 14px,#17171b 14px 28px);border-bottom:1.5px dashed #3a3524;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:13px;font-weight:600;padding:16px}
+.ph.box{border:1.5px dashed #3a3524;border-radius:var(--r);aspect-ratio:4/3}
+.ph.sq{aspect-ratio:1}
+.gallery .ph.sq{border:1.5px dashed #3a3524;border-radius:16px}
 
-/* about card */
-.me{max-width:1000px;margin:0 auto;display:flex;gap:32px;align-items:center;padding:clamp(24px,4vw,44px)}
-.me img{width:120px;height:120px;border-radius:24px;object-fit:cover;flex:none;border:1px solid rgba(212,175,55,.5)}
-.me h2{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;margin-bottom:10px}
-.me p{color:var(--mute);font-size:15.5px}
+/* results */
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rcard{border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);overflow:hidden}
+.rcard .body{padding:22px}
+.rcard b{display:block;font-size:30px;letter-spacing:-.04em;color:var(--gold)}
+.rcard span{color:var(--mute);font-size:14.5px}
 
-/* stats */
-.stats-h{font-size:clamp(28px,3.2vw,42px);letter-spacing:-.035em;font-weight:700;max-width:1240px;margin:0 auto 28px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:1240px;margin:0 auto;overflow:hidden}
-.stats div{padding:30px 28px}
-.stats div+div{border-left:1px solid var(--line)}
-.stats b{display:block;font-size:clamp(44px,5vw,64px);letter-spacing:-.05em;line-height:1;color:var(--gold);margin-bottom:14px}
-.stats p{color:var(--ink);font-size:15px}
-.stats small{display:block;color:var(--dim);font-size:12px;margin-top:10px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:28px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line)}
+.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--gold);color:#141005;margin-bottom:18px}
+.step h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.step p{color:var(--mute);font-size:15px}
+
+/* about strip */
+.me{display:grid;grid-template-columns:160px 1fr auto;gap:36px;align-items:center;padding:32px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line)}
+.me img{width:160px;height:160px;border-radius:18px;object-fit:cover}
+.me h2{font-size:28px;letter-spacing:-.03em;margin-bottom:8px}
+.me p{color:var(--mute)}
 
 /* cta */
-.cta{max-width:1240px;margin:0 auto;padding:clamp(32px,5vw,64px);background:linear-gradient(135deg,rgba(212,175,55,.16),rgba(212,175,55,.03) 60%);border-color:rgba(212,175,55,.3)}
-.cta h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.045em;line-height:1.02;margin-bottom:12px}
-.cta p{color:var(--mute);margin-bottom:28px}
-.cta .row{justify-content:flex-start}
+.cta{text-align:center;padding:clamp(40px,6vw,72px) var(--pad);border-radius:24px;background:linear-gradient(135deg,#2a2210,#141210 70%);border:1.5px solid #4a3d16}
+.cta p{color:var(--mute);margin:12px auto 28px;max-width:520px}
 
-/* sub pages */
-.page{padding:150px var(--pad) 100px;max-width:1300px;margin:0 auto}
-.page .h2,.page .lead{text-align:left;margin-left:0}
-.page h1.h2{font-size:clamp(44px,6vw,80px)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
-.card{padding:28px}
-.card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.35);margin-bottom:18px}
-.card .ico svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-.card h3{font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
-.card p{color:var(--mute);font-size:14.5px}
-.sub{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,44px);margin:80px 0 8px;line-height:1.05}
-.sub em{color:var(--gold2)}
-.mute{color:var(--mute)}
-sup a{color:var(--gold);font-size:.7em;margin-left:2px}
-.note{font-size:13px;color:var(--dim);margin-top:14px}
-.bars{padding:28px;margin-top:28px;display:grid;gap:14px}
-.br{display:grid;grid-template-columns:200px 1fr 70px;gap:16px;align-items:center;font-size:14px}
-.br .tr{height:10px;border-radius:6px;background:#1d1d20;overflow:hidden}
-.br .fl{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--goldd),var(--gold2))}
-.br b{text-align:right;color:var(--gold2);font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14.5px}
-.tbl{margin-top:44px;overflow-x:auto;padding:8px}
-th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line)}
-th{color:var(--dim);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-tr:last-child td{border-bottom:0}
-tr.us td{background:rgba(212,175,55,.09);color:var(--ink)}
-tr.us td:first-child{color:var(--gold2);font-weight:700;border-radius:12px 0 0 12px}
-tr.us td:last-child{border-radius:0 12px 12px 0}
-td{color:var(--mute)}td:first-child{color:var(--ink);font-weight:600}
-.steps{display:grid;gap:12px;margin-top:44px}
-.step{display:grid;grid-template-columns:56px 1fr 220px;gap:22px;padding:24px;align-items:start}
-.step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:1px solid rgba(212,175,55,.5);color:var(--gold2)}
-.step.you{border-color:rgba(212,175,55,.55);background:rgba(212,175,55,.07)}
-.step h3{font-size:18px;margin-bottom:6px}
-.step p{color:var(--mute);font-size:14.5px}
-.step .out{font-size:13.5px;color:var(--mute)}.step .out b{display:block;color:var(--gold);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
-.mix{display:flex;height:6px;border-radius:4px;overflow:hidden;margin-top:14px;background:#2a2a2e}.mix i{background:var(--gold)}
-.two{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;margin-top:44px}
-.ticks{list-style:none;display:grid;gap:12px;margin-top:20px}
-.ticks li{padding-left:28px;position:relative;color:var(--mute);font-size:15px}
-.ticks li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);rotate:-45deg}
-.ticks b{color:var(--ink)}
-.week{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
-.week div{padding:20px}.week b{display:block;color:var(--gold2);margin-bottom:6px}.week p{font-size:14px;color:var(--mute)}
-.timeline{display:grid;gap:12px;margin-top:44px}
-.tl{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:24px 28px}
-.tl .eyebrow{padding-top:4px}.tl h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:4px}.tl p{color:var(--mute);font-size:15px}
-.aboutp{display:grid;grid-template-columns:320px 1fr;gap:48px;align-items:center;margin-top:20px}
-.aboutp img{border-radius:28px;border:1px solid rgba(212,175,55,.45);aspect-ratio:1;object-fit:cover}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
-.tags span{padding:7px 14px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:var(--glass);color:var(--mute)}
-.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px}
-.facts div{padding:22px 26px}.facts div+div{border-left:1px solid var(--line)}
-.facts small{display:block;color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.facts b{font-size:19px}
-.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;margin-top:20px;align-items:start}
-form{padding:32px;display:grid;gap:16px}
-label{display:grid;gap:7px;font-size:13px;color:var(--mute);font-weight:500}
-input,select,textarea{font:inherit;color:var(--ink);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .2s}
+/* service page */
+.shero{padding:clamp(60px,9vh,100px) 0 40px;background:radial-gradient(60% 80% at 20% 0%,rgba(212,175,55,.16),transparent 70%)}
+.shero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.crumb{font-size:14px;color:var(--dim);margin-bottom:18px}.crumb a:hover{color:var(--gold2)}
+.shero h1{font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.pricebox{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding:20px 22px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.pricebox small{display:block;color:var(--dim);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.pricebox b{font-size:28px;letter-spacing:-.04em;color:var(--gold)}
+.pricebox .sp{flex:1}
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none}
+.incl li{padding:18px 20px 18px 54px;position:relative;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:600}
+.incl li::before{content:"";position:absolute;left:20px;top:21px;width:20px;height:20px;border-radius:50%;background:var(--gold)}
+.incl li::after{content:"";position:absolute;left:26px;top:27px;width:8px;height:4px;border-left:2px solid #141005;border-bottom:2px solid #141005;rotate:-45deg}
+.incl li span{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.others a{padding:20px 22px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-weight:700;transition:.2s;display:flex;justify-content:space-between}
+.others a::after{content:"\2192";color:var(--gold)}
+.others a:hover{border-color:var(--gold)}
+
+/* about + contact */
+.aboutp{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center}
+.aboutp img{border-radius:24px;aspect-ratio:1;object-fit:cover;border:1.5px solid var(--line)}
+.aboutp p{color:var(--mute);font-size:17px;margin-top:14px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 30px}
+.facts span{padding:8px 14px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font-size:14px;font-weight:500}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+form{padding:32px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);display:grid;gap:16px}
+label{display:grid;gap:7px;font-size:14px;color:var(--mute);font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:#0E0E11;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px}
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
-select option{background:#161618}
 textarea{min-height:130px;resize:vertical}
 .hp{position:absolute;left:-9999px}
 #ok{display:none;padding:16px;border-radius:12px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.4);font-size:14px}
-#ok .pill{margin-top:10px}
-.src{margin-top:36px;padding:28px 28px 28px 52px;display:grid;gap:12px;color:var(--mute)}
-.pager{display:flex;justify-content:space-between;gap:12px;margin-top:80px;flex-wrap:wrap}
+#ok .btn{margin-top:10px}
+.note{font-size:13.5px;color:var(--dim);margin-top:14px}
 
 /* footer */
-footer{border-top:1px solid var(--line);background:rgba(8,8,10,.85);padding:52px var(--pad) 26px;margin-top:40px}
-.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
-.fgrid p{color:var(--dim);font-size:13.5px;margin-top:10px;max-width:300px}
-.flinks{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;color:var(--mute);align-content:start}
-.flinks a:hover,.fcontact a:hover{color:var(--gold2)}
-.fcontact{font-size:14px;color:var(--mute);display:grid;gap:8px;align-content:start}
-.fbase{display:flex;justify-content:space-between;gap:16px;margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:52px 0 26px;margin-top:60px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.fgrid p{color:var(--dim);font-size:14px;margin-top:10px;max-width:300px}
+.fcol{display:grid;gap:8px;align-content:start;font-size:14.5px;color:var(--mute)}
+.fcol b{color:var(--ink);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.fcol a:hover{color:var(--gold2)}
+.fbase{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);flex-wrap:wrap}
 
-/* reveal on scroll */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
-.rv.in{opacity:1;transform:none}
-
-@media (max-width:980px){
-  .links{position:fixed;inset:72px 12px auto 12px;flex-direction:column;gap:0;padding:10px;border-radius:18px;background:rgba(14,14,16,.96);border:1px solid var(--line);display:none}
-  .links a{display:block;padding:13px 14px;font-size:16px}
+@media (max-width:960px){
+  .links{position:fixed;inset:70px 12px auto 12px;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:18px;background:#121215;border:1px solid var(--line);display:none;max-height:calc(100vh - 90px);overflow:auto}
   header.open .links{display:flex}
-  .mobonly{display:block}
-  .menu{display:block}
-  .nav>.pill{display:none}
-  .svcwrap{height:auto}
-  .svcsticky{position:static;min-height:0;padding:90px var(--pad) 40px}
-  .svcgrid{grid-template-columns:1fr}
-  .tabs{display:flex;overflow-x:auto;gap:6px;scrollbar-width:none}
-  .tabs button{white-space:nowrap;font-size:15px;padding:10px 14px}
-  .tabs button.on{font-size:18px}
-  .panes{min-height:0;display:grid}
-  .pane{position:relative;grid-area:1/1;grid-template-columns:1fr}
-  .phases,.grid3{grid-template-columns:1fr 1fr}
-  .stats,.facts{grid-template-columns:1fr}
-  .stats div+div,.facts div+div{border-left:0;border-top:1px solid var(--line)}
-  .me{flex-direction:column;align-items:flex-start}
-  .step{grid-template-columns:48px 1fr}.step .out{grid-column:2}
-  .two,.aboutp,.contact,.fgrid{grid-template-columns:1fr}
-  .week{grid-template-columns:1fr 1fr}
-  .tl{grid-template-columns:1fr;gap:8px}
-  .br{grid-template-columns:130px 1fr 56px}
+  .links>li>a,.links>li>button{width:100%;font-size:17px;padding:14px}
+  .ddm{position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0 0 6px 10px}
+  .menu{display:block}.nav>.btn{display:none}
+  .svc,.res,.steps,.incl,.gallery,.others{grid-template-columns:1fr}
+  .me{grid-template-columns:1fr}.me img{width:120px;height:120px}
+  .shero .grid,.aboutp,.contact,.fgrid{grid-template-columns:1fr}
 }
-@media (max-width:600px){
-  .phases,.grid3,.week{grid-template-columns:1fr}
-  .hero p{font-size:16px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
-  .hero h1 .w,.rv{opacity:1;transform:none;filter:none}
-}
+@media (min-width:600px) and (max-width:960px){.res,.gallery,.others{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="silk" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header id="hdr">
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#" data-nav="home"><img src="mark.svg" alt="" width="34" height="30"><span>Geek<b>.</b></span></a>
     <ul class="links" id="links">
-      <li><a href="#services" data-nav="services">Services</a></li>
+      <li class="dd" id="dd">
+        <button id="ddBtn" aria-expanded="false" aria-controls="ddm">Services <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddm" id="ddm"></div>
+      </li>
+      <li><a href="#results" data-nav="results">Results</a></li>
       <li><a href="#about" data-nav="about">About</a></li>
-      <li class="mobonly"><a href="#contact" data-nav="contact">Contact</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
     </ul>
-    <a class="pill gold" href="#contact">Contact</a>
+    <a class="btn gold sm" href="#contact">Book a free call</a>
     <button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
   </nav>
 </header>
@@ -294,261 +197,235 @@ footer{border-top:1px solid var(--line);background:rgba(8,8,10,.85);padding:52px
 <main>
 <!-- HOME -->
 <div data-view="home">
-  <section class="hero" style="position:relative">
-    <div>
-      <h1 id="heroH">
-        <span class="ln">Social Media,</span>
-        <span class="ln">Meta Ads,</span>
-        <span class="ln g">Made Simple.</span>
-      </h1>
-      <p>AI-powered Facebook and Instagram marketing for local campaigns and small businesses. You approve every post from your phone.</p>
-      <div class="row">
-        <a class="pill ring" href="#contact">Book a strategy call <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="pill glass" href="#services">See services</a>
-      </div>
+  <section class="hero">
+    <h1><span>Social Media,</span><span>Meta Ads,</span><span class="g">Made Simple.</span></h1>
+    <p>I run Facebook and Instagram ads and social media for small businesses and local campaigns, so you don't have to learn Ads Manager yourself.</p>
+    <div class="row">
+      <a class="btn gold" href="#contact">Book a free call</a>
+      <a class="btn line" href="#services">See services and prices</a>
     </div>
-    <span class="scrollhint">Scroll</span>
+    <p class="trust">You approve every post and ad before it goes live.</p>
   </section>
-
-  <div class="svcwrap" id="svcwrap">
-    <div class="svcsticky">
-      <h2 class="h2">One founder. <em>Four things</em> done properly.</h2>
-      <div class="svcgrid">
-        <ul class="tabs" id="tabs" role="tablist">
-          <li><button role="tab" class="on"><small>01</small>Meta ads</button></li>
-          <li><button role="tab"><small>02</small>Content calendar</button></li>
-          <li><button role="tab"><small>03</small>Audience research</button></li>
-          <li><button role="tab"><small>04</small>You approve</button></li>
-        </ul>
-        <div class="panes" id="panes">
-          <article class="pane glass on">
-            <div><h3>Ads your neighbors actually stop for.</h3>
-              <p>Facebook and Instagram ads built, tested in 3 to 5 versions, and tuned every week. Political ads get Meta authorization and the "Paid for by" disclaimer.</p>
-              <a class="more" href="#services">See what's included</a></div>
-            <div class="mock ad"><div class="bar"><i></i><i></i><i></i></div><small>Sponsored · Paid for by sample campaign</small><div class="img"></div><div class="ln"></div><div class="ln s"></div><div class="cta">Learn more</div></div>
-          </article>
-          <article class="pane glass">
-            <div><h3>Never a crowded day, never an empty one.</h3>
-              <p>Posts, carousels and short videos planned a week ahead, so your page keeps moving even when you're busy knocking on doors.</p>
-              <a class="more" href="#services">See what's included</a></div>
-            <div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="cal">
-              <div><b>Mon</b><span></span></div><div><b>Tue</b><span class="v"></span><span></span></div><div><b>Wed</b><span></span></div><div><b>Thu</b><span class="v"></span></div><div><b>Fri</b><span></span><span></span></div></div></div>
-          </article>
-          <article class="pane glass">
-            <div><h3>Know what your voters care about.</h3>
-              <p>AI reads local news, meeting topics and public comments, then turns what keeps coming up into a one-page brief each month.</p>
-              <a class="more" href="#services">See what's included</a></div>
-            <div><div class="bub q">What are parents in our district worried about this fall?</div>
-              <div class="bub a">Top three this month: <b>class sizes</b>, bus delays, and later start times. Class sizes drew the most comments.</div>
-              <p class="cap">Sample brief. Real ones come from your district.</p></div>
-          </article>
-          <article class="pane glass">
-            <div><h3>Nothing runs without your yes.</h3>
-              <p>Every finished post lands on your phone with the design, caption and time. Approve, edit or reject in one tap. Try it.</p>
-              <a class="more" href="#contact">Book a free call</a></div>
-            <div class="phone"><div class="scr"><b>Geek Marketing</b><div class="msg">New post for Thu 6:30 pm<div class="im"></div>Class sizes: my first 90 days
-              <div class="acts"><button data-a="Approved. Scheduled for Thursday.">Approve</button><button data-a="Sent back for edits.">Edit</button><button data-a="Rejected. It won't run.">Reject</button></div>
-              <div class="state" aria-live="polite"></div></div></div></div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <section class="blk">
-    <h2 class="h2 rv">From first call to <em>first post.</em></h2>
-    <p class="lead rv">Three steps. No contracts to decode, no long forms.</p>
-    <div class="phases three">
-      <div class="phase glass rv"><span class="eyebrow">Step 1</span><h3>Free 30-minute call</h3><p>Tell me what you're promoting and who you need to reach.</p></div>
-      <div class="phase glass rv"><span class="eyebrow">Step 2</span><h3>Your plan and a sample week</h3><p>A short plan, a week of sample posts and a starting ad budget, yours to keep.</p></div>
-      <div class="phase glass rv"><span class="eyebrow">Step 3</span><h3>You approve, we post</h3><p>Posts and ads go live only after you tap approve. A plain report every week.</p></div>
-    </div>
-    <div class="row rv" style="margin-top:36px"><a class="pill gold" href="#contact">Book a free call</a></div>
-  </section>
-
-  <section class="blk" style="padding-top:0">
-    <div class="me glass rv">
-      <img src="headshot.jpg" alt="Joshua Osei-Nimoh" width="120" height="120">
-      <div><h2>One person, start to finish.</h2>
-        <p>I'm Joshua, a Cybersecurity student at Old Dominion University with a minor in Public Health. I started Geek Marketing to give local campaigns and small businesses the kind of AI-powered marketing big teams use, at a price that makes sense. I run every account myself, so you always know who to call.</p>
-        <a class="more" href="#about">More about me</a></div>
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Services</span><h2 class="h2">What I can do <span class="g">for you.</span></h2></div>
+        <a class="btn line sm" href="#contact">Not sure which? Ask me</a>
+      </div>
+      <div class="svc" id="homeSvc"></div>
     </div>
   </section>
 
-  <section class="blk" style="padding-top:0">
-    <h2 class="stats-h rv">Your neighbors are already scrolling.</h2>
-    <div class="stats glass rv">
-      <div><b>71%</b><p>of U.S. adults use Facebook.</p><small>Source: Pew Research Center, 2025</small></div>
-      <div><b>80%</b><p>of adults aged 30–49 use it, the core of most voter lists.</p><small>Source: Pew Research Center, 2025</small></div>
-      <div><b>$0.70</b><p>average cost per click on Facebook traffic ads.</p><small>Source: WordStream benchmarks, 2025</small></div>
+  <section class="blk alt">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Results</span><h2 class="h2">Real ads. <span class="g">Real numbers.</span></h2></div>
+        <a class="btn line sm" href="#results">See all results</a>
+      </div>
+      <div class="res" id="homeRes"></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2" style="margin-bottom:40px">From first call to <span class="g">first ad.</span></h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Free 30-minute call</h3><p>Tell me what you're promoting and who you need to reach.</p></div>
+        <div class="step"><div class="n">2</div><h3>Your plan</h3><p>A short plan, sample posts and a starting ad budget. Yours to keep either way.</p></div>
+        <div class="step"><div class="n">3</div><h3>You approve, I run it</h3><p>Ads and posts go live after you say yes. You get a plain report every week.</p></div>
+      </div>
     </div>
   </section>
 
   <section class="blk" style="padding-top:0">
-    <div class="cta glass rv">
-      <h2>Ready when you are.</h2>
-      <p>Start with a free 30-minute call and a sample week of posts for your campaign.</p>
-      <div class="row"><a class="pill gold" href="#contact">Book a strategy call</a><a class="pill glass" href="#services">See services</a></div>
+    <div class="wrap">
+      <div class="me">
+        <img src="headshot.jpg" alt="Joshua Osei-Nimoh" width="160" height="160">
+        <div><h2>Hi, I'm Joshua.</h2><p>I started Geek Marketing to help small businesses and local campaigns get seen on Facebook and Instagram without paying for a big agency. I set up and run every account myself, so you always know who to call.</p></div>
+        <a class="btn line" href="#about">More about me</a>
+      </div>
     </div>
+  </section>
+
+  <section class="blk" style="padding-top:0">
+    <div class="wrap"><div class="cta">
+      <h2 class="h2">Ready to get seen?</h2>
+      <p>Book a free 30-minute call. You'll leave with a plan, even if you don't hire me.</p>
+      <div class="row"><a class="btn gold" href="#contact">Book a free call</a><a class="btn line" href="mailto:nimoh.joshua@gmail.com">Email me</a></div>
+    </div></div>
   </section>
 </div>
 
-<!-- SERVICES -->
-<div data-view="services"><div class="page">
-  <span class="eyebrow">Services</span>
-  <h1 class="h2">Everything, <em>handled.</em></h1>
-  <p class="lead">Four things, done properly. I handle the research, the posts, the ads and the report. You keep the final say on every post.</p>
-  <div class="grid3" id="svc"></div>
-  <h2 class="sub">Why <em>Facebook and Instagram.</em></h2>
-  <p class="mute">Most of your neighbors are already there, and ads are cheap to test.</p>
-  <div class="stats glass" style="margin-top:28px">
-    <div><b>71%</b><p>of U.S. adults use Facebook<sup><a href="#sources">1</a></sup></p></div>
-    <div><b>1.71%</b><p>average click-through rate, traffic ads<sup><a href="#sources">2</a></sup></p></div>
-    <div><b>72%</b><p>of marketers say AI-made social content performs better<sup><a href="#sources">3</a></sup></p></div>
-  </div>
-  <div class="pager"><a class="pill glass" href="#">&larr; Home</a><a class="pill gold" href="#contact">Book a free call &rarr;</a></div>
-</div></div>
+<!-- SERVICES OVERVIEW -->
+<div data-view="services">
+  <section class="shero"><div class="wrap">
+    <span class="eyebrow">Services</span>
+    <h1>Pick what you need.</h1>
+    <p class="lead">Each service has its own page with the price, what's included and how it works.</p>
+  </div></section>
+  <div class="wrap"><div class="svc" id="allSvc"></div></div>
+</div>
+
+<!-- one view per service, filled by script -->
+<div id="svcViews"></div>
+
+<!-- RESULTS -->
+<div data-view="results">
+  <section class="shero"><div class="wrap">
+    <span class="eyebrow">Results</span>
+    <h1>Ads I've run and <span style="color:var(--gold)">what they did.</span></h1>
+    <p class="lead">Screenshots of real ads with their reach, clicks and cost per click.</p>
+  </div></section>
+  <div class="wrap"><div class="res" id="allRes"></div>
+    <div class="row" style="margin-top:48px"><a class="btn gold" href="#contact">Get results like these</a></div></div>
+</div>
 
 <!-- ABOUT -->
-<div data-view="about"><div class="page">
-  <div class="aboutp">
-    <img src="headshot.jpg" alt="Headshot of Joshua Osei-Nimoh" width="640" height="640">
-    <div><span class="eyebrow">About</span>
-      <h1 class="h2">Hi, I'm <em>Joshua.</em></h1>
-      <p class="lead">Founder of Geek Marketing. I'm a student at Old Dominion University, majoring in Cybersecurity with a minor in Public Health. I started Geek Marketing to bring AI-powered social media marketing to local campaigns, small businesses and community organizations.</p>
-      <div class="tags"><span>Social media marketing</span><span>Facebook &amp; Instagram ads</span><span>AI-powered workflows</span><span>Content strategy</span><span>Audience research</span><span>Cybersecurity</span><span>Health communication</span></div>
-      <div class="row" style="justify-content:flex-start"><a class="pill gold" href="#contact">Work with me</a><a class="pill glass" href="#services">See services</a></div>
+<div data-view="about">
+  <section class="shero"><div class="wrap">
+    <div class="aboutp">
+      <img src="headshot.jpg" alt="Headshot of Joshua Osei-Nimoh" width="640" height="640">
+      <div><span class="eyebrow">About</span>
+        <h1>Hi, I'm Joshua.</h1>
+        <p>I'm the founder of Geek Marketing and a student at Old Dominion University, majoring in Cybersecurity with a minor in Public Health.</p>
+        <p>A lot of small businesses and local campaigns know they should be advertising on Facebook and Instagram, but they don't have time to learn Ads Manager or the budget for a big agency. That's who I work for. I build the ads, run them, keep your accounts secure and tell you plainly what's working.</p>
+        <div class="facts"><span>Old Dominion University</span><span>Cybersecurity major</span><span>Public Health minor</span><span>Fairfax County, VA</span></div>
+        <div class="row" style="justify-content:flex-start"><a class="btn gold" href="#contact">Work with me</a><a class="btn line" href="#services">See services</a></div>
+      </div>
     </div>
-  </div>
-  <div class="facts glass"><div><small>School</small><b>Old Dominion University</b></div><div><small>Major</small><b>Cybersecurity</b></div><div><small>Minor</small><b>Public Health</b></div></div>
-  <h2 class="sub">What I bring to <em>your campaign.</em></h2>
-  <p class="mute">Three fields that fit together better than they sound.</p>
-  <div class="grid3">
-    <div class="card glass"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Marketing and AI</h3><p>I build AI-powered workflows that research an audience, draft posts and ads, and send every piece for approval before it runs.</p></div>
-    <div class="card glass"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Cybersecurity</h3><p>Your pages and ad accounts are worth protecting. Two-factor sign-in, the fewest admins needed, and no shared passwords.</p></div>
-    <div class="card glass"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg></div><h3>Public health</h3><p>Public health teaches how to reach a community with a clear message and get people to act. That's the same job as a good campaign post.</p></div>
-  </div>
-  <div class="pager"><a class="pill glass" href="#services">&larr; Services</a><a class="pill ring" href="#contact">Next: Contact &rarr;</a></div>
-</div></div>
+  </div></section>
+</div>
 
 <!-- CONTACT -->
-<div data-view="contact"><div class="page">
-  <div class="contact">
-    <div><span class="eyebrow">Contact</span>
-      <h1 class="h2">Tell us about <em>your campaign.</em></h1>
-      <p class="lead">We'll send a short plan for your audience, a sample week of posts and a starting ad budget, then go through it on a 30-minute call.</p>
-      <p class="mute" style="margin-top:22px">Or email directly: <a class="more" style="margin:0" href="mailto:nimoh.joshua@gmail.com">nimoh.joshua@gmail.com</a></p>
-      <p class="note">Sample plans use public benchmarks. We never promise vote counts or results.</p>
+<div data-view="contact">
+  <section class="shero"><div class="wrap">
+    <div class="contact">
+      <div><span class="eyebrow">Contact</span>
+        <h1>Book a free call.</h1>
+        <p class="lead">Tell me a little about what you're promoting. I'll reply within a day to set up a 30-minute call.</p>
+        <p class="lead" style="margin-top:22px">Or email me: <a href="mailto:nimoh.joshua@gmail.com" style="color:var(--gold2);font-weight:700">nimoh.joshua@gmail.com</a></p>
+        <p class="note">I never promise vote counts or sales numbers. I'll show you real benchmarks and real results instead.</p>
+      </div>
+      <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+        <label>Name<input id="nm" name="name" required autocomplete="name"></label>
+        <label>Email<input id="em" name="email" type="email" required autocomplete="email"></label>
+        <label>Which service?<select id="ty" name="type"></select></label>
+        <label>What are you promoting?<textarea id="ms" name="message"></textarea></label>
+        <button class="btn gold" type="submit">Send</button>
+        <div id="ok" role="status"></div>
+      </form>
     </div>
-    <form id="f" class="glass" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="contact">
-      <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
-      <label>Name<input id="nm" name="name" required autocomplete="name"></label>
-      <label>Email<input id="em" name="email" type="email" required autocomplete="email"></label>
-      <label>What are you promoting?<select id="ty" name="type"><option>Political or advocacy campaign</option><option>Local business</option><option>Nonprofit</option><option>Other</option></select></label>
-      <label>What do you need?<textarea id="ms" name="message"></textarea></label>
-      <button class="pill gold" type="submit" style="justify-content:center">Request my plan</button>
-      <div id="ok" role="status"></div>
-    </form>
-  </div>
-</div></div>
-
-<!-- SOURCES -->
-<div data-view="sources"><div class="page">
-  <span class="eyebrow">Sources</span>
-  <h1 class="h2">Where the <em>numbers</em> come from.</h1>
-  <ol class="src glass">
-    <li>Pew Research Center, Americans' Social Media Use 2025 (Nov. 2025).</li>
-    <li>WordStream, Facebook Ads Benchmarks 2025, traffic campaigns, all industries.</li>
-    <li>HubSpot, 2025 Social Media Trends Report, 1,100+ marketers.</li>
-    <li>Metricool, The Impact of AI in Social Media, 2026 report, 700+ social media professionals.</li>
-    <li>Fairfax County Office of Elections, Nov. 7, 2023 results (unofficial), 41.14% turnout of 787,166 registered.</li>
-    <li>Meta, Ads about Social Issues, Elections or Politics policy; Code of Virginia, Title 24.2, Chapter 9.5.</li>
-    <li>Cloud Campaign, Best AI social media management tools for agencies (2026).</li>
-  </ol>
-  <div class="pager"><a class="pill glass" href="#">&larr; Home</a></div>
-</div></div>
+  </div></section>
+</div>
 </main>
 
-<footer>
+<footer><div class="wrap">
   <div class="fgrid">
-    <div><a class="brand" href="#"><img src="mark.svg" alt="" width="34" height="30"><span>Geek<b>.</b></span></a><p>AI-powered social media and Meta ads for local campaigns and small businesses.</p></div>
-    <nav class="flinks" aria-label="Footer"><a href="#">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#sources">Sources</a></nav>
-    <div class="fcontact"><a href="mailto:nimoh.joshua@gmail.com">nimoh.joshua@gmail.com</a><span>Fairfax County, Virginia</span></div>
+    <div><a class="brand" href="#"><img src="mark.svg" alt="" width="34" height="30"><span>Geek<b>.</b></span></a><p>Facebook and Instagram ads and social media for small businesses and local campaigns.</p></div>
+    <div class="fcol" id="fSvc"><b>Services</b></div>
+    <div class="fcol"><b>Contact</b><a href="#contact">Book a free call</a><a href="mailto:nimoh.joshua@gmail.com">nimoh.joshua@gmail.com</a><span>Fairfax County, Virginia</span><a href="#about">About</a></div>
   </div>
-  <div class="fbase"><span>© <span id="yr"></span> Geek Marketing</span><span>Every post approved by a person.</span></div>
-</footer>
+  <div class="fbase"><span>© <span id="yr"></span> Geek Marketing</span><span>Every post approved by you.</span></div>
+</div></footer>
 
 <script>
 {
-/* headline word-by-word rise */
-let d=0;
-document.querySelectorAll('#heroH .ln').forEach(ln=>{
-  ln.innerHTML=ln.textContent.trim().split(' ').map(w=>`<span class="w" style="animation-delay:${(d++)*0.09+0.1}s">${w}</span>`).join(' ');
-});
+/* EDIT HERE: the service list. Change names, prices and what's included as the offer is finalized.
+   price: null shows "Price coming soon". */
+const SERVICES=[
+ {id:'meta-ads',name:'Meta Ads Management',short:'Facebook and Instagram ads built, run and tuned every week.',price:null,
+  intro:'I set up your Facebook and Instagram ads, test a few versions, keep the one that works and report back every week. You pay Meta for the ad spend directly.',
+  incl:[['Ad account set-up','Business Manager, pixel and payment, done right'],['3 to 5 ad versions','Tested so the budget goes to what works'],['Targeting','By location, age and interests'],['Weekly tuning','Budget moved to the best ads'],['Weekly report','Reach, clicks, cost per click, sign-ups'],['You approve every ad','Nothing runs without a yes']],
+  how:[['Free call','We go over your goal and a starting budget.'],['Build','I write and design the ads and send them to your phone.'],['Run and report','Ads go live after you approve. Report every week.']]},
+ {id:'social-content',name:'Social Media Content',short:'Posts, carousels and short videos for your page every week.',price:null,
+  intro:'A steady feed of posts for your Facebook and Instagram pages, written in your voice and planned a week ahead.',
+  incl:[['Weekly posts','Planned so no day is crowded or empty'],['Carousels and graphics','On-brand designs'],['Short video scripts','For reels you film on your phone'],['Captions and hashtags','Written for each platform'],['Scheduling','Posted when your audience is online'],['You approve every post','Approve, edit or reject in one tap']],
+  how:[['Free call','I learn your business, voice and audience.'],['Plan','You get a sample week to react to.'],['Post','Each week\'s batch goes out after you approve it.']]},
+ {id:'ad-strategy',name:'Ad Strategy & Setup',short:'A one-time plan and ad framework you can run yourself.',price:null,
+  intro:'For businesses that want to run their own ads but don\'t know where to start. I build the plan and the set-up, then hand it over.',
+  incl:[['Audience research','Who to target and what they care about'],['Ad framework','Ready-to-use ad templates and copy'],['Account set-up','Business Manager, pixel and tracking'],['Budget plan','How much to spend and where'],['Walkthrough call','I show you how to run it'],['30 days of questions','Message me while you get started']],
+  how:[['Free call','We agree on your goal.'],['Build','I research and build your plan and set-up.'],['Hand-over','A walkthrough call, then it\'s yours.']]},
+ {id:'campaign-ads',name:'Political & Campaign Ads',short:'Ads for school board, city council and local campaigns.',price:null,
+  intro:'Local races are won on name recognition and turnout. I run your page and ads inside the district, from introduction to get-out-the-vote.',
+  incl:[['Meta political ad authorization','Plus the "Paid for by" disclaimer'],['District targeting','Voters 18+ where they live'],['Introduce, persuade, turn out','Ads for each stage of the race'],['Event and RSVP posts','For meet-and-greets and rallies'],['Pre-election cut-off handled','Ads live before Meta\'s deadline'],['Weekly report','Reach in the district, clicks, sign-ups']],
+  how:[['Free call','We go over the race, the district and the calendar.'],['Plan','A season plan with a starting ad budget.'],['Run','Every ad goes out after the campaign approves it.']]}
+];
+/* EDIT HERE: results. Add a real ad screenshot (img: 'file.jpg') and its numbers. */
+const RESULTS=[
+ {img:null,stat:'—',label:'Add a real result: reach, clicks or cost per click'},
+ {img:null,stat:'—',label:'Add a real result: reach, clicks or cost per click'},
+ {img:null,stat:'—',label:'Add a real result: reach, clicks or cost per click'}
+];
+
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const priceTxt=s=>s.price?esc(s.price):'Price coming soon';
+const ph=(t,cls='')=>`<div class="ph ${cls}">${esc(t)}</div>`;
+const card=s=>`<a class="scard" href="#${s.id}">${ph('Ad photo goes here')}<div class="body"><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><div class="foot"><span class="price">${priceTxt(s)}</span><span class="go">View</span></div></div></a>`;
+const rcard=r=>`<div class="rcard">${r.img?`<img src="${esc(r.img)}" alt="">`:ph('Real ad screenshot goes here','sq')}<div class="body"><b>${esc(r.stat)}</b><span>${esc(r.label)}</span></div></div>`;
+
+document.getElementById('homeSvc').innerHTML=SERVICES.map(card).join('');
+document.getElementById('allSvc').innerHTML=SERVICES.map(card).join('');
+document.getElementById('homeRes').innerHTML=RESULTS.slice(0,3).map(rcard).join('');
+document.getElementById('allRes').innerHTML=RESULTS.map(rcard).join('');
+document.getElementById('ddm').innerHTML=SERVICES.map(s=>`<a href="#${s.id}" data-nav="${s.id}"><b>${esc(s.name)}</b><span>${esc(s.short)}</span></a>`).join('')+'<a href="#services"><b>All services</b><span>See them side by side</span></a>';
+document.getElementById('fSvc').insertAdjacentHTML('beforeend',SERVICES.map(s=>`<a href="#${s.id}">${esc(s.name)}</a>`).join(''));
+document.getElementById('ty').innerHTML=SERVICES.map(s=>`<option>${esc(s.name)}</option>`).join('')+'<option>Not sure yet</option>';
+document.getElementById('svcViews').innerHTML=SERVICES.map(s=>`<div data-view="${s.id}">
+ <section class="shero"><div class="wrap"><div class="crumb"><a href="#services">Services</a> / ${esc(s.name)}</div><div class="grid">
+  <div><h1>${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p>
+   <div class="pricebox"><div><small>Price</small><b>${priceTxt(s)}</b></div><span class="sp"></span><a class="btn gold" href="#contact" data-pick="${esc(s.name)}">Book a free call</a></div></div>
+  ${ph('Real ad photo goes here','box')}</div></div></section>
+ <section class="blk" style="padding-top:40px"><div class="wrap"><span class="eyebrow">What's included</span><h2 class="h2" style="margin-bottom:28px">Everything you get.</h2>
+  <ul class="incl">${s.incl.map(i=>`<li>${esc(i[0])}<span>${esc(i[1])}</span></li>`).join('')}</ul></div></section>
+ <section class="blk alt"><div class="wrap"><span class="eyebrow">How it works</span><h2 class="h2" style="margin-bottom:28px">Three steps.</h2>
+  <div class="steps">${s.how.map((h,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join('')}</div></div></section>
+ <section class="blk"><div class="wrap"><span class="eyebrow">Examples</span><h2 class="h2" style="margin-bottom:28px">Ads like this.</h2>
+  <div class="gallery">${ph('Real ad screenshot','sq')}${ph('Real ad screenshot','sq')}${ph('Real ad screenshot','sq')}</div>
+  <div class="cta" style="margin-top:56px"><h2 class="h2">Want this for your business?</h2><p>Free 30-minute call, no obligation.</p><div class="row"><a class="btn gold" href="#contact" data-pick="${esc(s.name)}">Book a free call</a></div></div>
+  <h3 style="margin:56px 0 16px;font-size:18px">Other services</h3>
+  <div class="others">${SERVICES.filter(o=>o.id!==s.id).map(o=>`<a href="#${o.id}">${esc(o.name)}</a>`).join('')}</div></div></section>
+</div>`).join('');
 document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* services page cards */
-const svc=[
- ['M3 11l18-8-8 18-2-8-8-2z','Meta ads','Facebook and Instagram ads built, tested and tuned weekly. Political ads authorized and disclosed.'],
- ['M4 5h16v14H4zM4 10h16M9 5v14','Content calendar','Posts, carousels and short video for every week, checked so no day is crowded or empty.'],
- ['M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5','Audience research','What your audience asks, worries about and shares, in a one-page brief each month.'],
- ['M4 19V9M10 19V5M16 19v-7M22 19H2','Weekly reporting','Reach, clicks, cost per click and sign-ups in plain numbers, with what to change next.'],
- ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Campaign compliance','Meta authorization, "Paid for by" disclaimers and pre-election cut-off dates handled.'],
- ['M5 13l4 4L19 7','You approve','Every post and ad reaches your phone first. Approve, edit or reject in one tap.']
-];
-document.getElementById('svc').innerHTML=svc.map(s=>`<div class="card glass"><div class="ico"><svg viewBox="0 0 24 24"><path d="${s[0]}"/></svg></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+/* pre-pick the service on the form */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)document.getElementById('ty').value=a.dataset.pick});
 
-/* approval demos */
-document.querySelectorAll('.acts button').forEach(b=>b.addEventListener('click',()=>{b.closest('.msg').querySelector('.state').textContent=b.dataset.a}));
-
-/* services tabs: scroll-driven on desktop, tap anywhere */
-const tabs=[...document.querySelectorAll('#tabs button')],panes=[...document.querySelectorAll('#panes .pane')],wrap=document.getElementById('svcwrap');
-let cur=0;
-const setTab=i=>{if(i===cur)return;cur=i;tabs.forEach((t,j)=>{t.classList.toggle('on',j===i);t.setAttribute('aria-selected',j===i)});panes.forEach((p,j)=>{p.classList.toggle('on',j===i);p.setAttribute('aria-hidden',j!==i)})};
-const desk=matchMedia('(min-width:981px)');
-tabs.forEach((t,i)=>t.addEventListener('click',()=>{
-  if(desk.matches){const r=wrap.getBoundingClientRect(),run=wrap.offsetHeight-innerHeight;scrollTo({top:scrollY+r.top+run*(i+.5)/tabs.length,behavior:'smooth'})}
-  else setTab(i)}));
-const onScroll=()=>{
-  document.getElementById('hdr').classList.toggle('solid',scrollY>20||document.body.dataset.v!=='home');
-  if(!desk.matches||document.body.dataset.v!=='home')return;
-  const r=wrap.getBoundingClientRect(),run=wrap.offsetHeight-innerHeight;
-  const p=Math.min(.999,Math.max(0,-r.top/run));
-  setTab(Math.floor(p*tabs.length));
-};
-addEventListener('scroll',onScroll,{passive:true});
-
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* dropdown + phone menu */
+const hdr=document.getElementById('hdr'),mb=document.getElementById('menuBtn'),dd=document.getElementById('dd'),ddBtn=document.getElementById('ddBtn');
+const closeAll=()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false');dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ddBtn.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddBtn.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',closeAll));
 
 /* contact form (mailto) */
 const TO='nimoh.joshua@gmail.com';
-const fm=document.getElementById('f');
-fm.addEventListener('submit',e=>{e.preventDefault();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
   const g=id=>document.getElementById(id).value.trim();const n=g('nm'),em=g('em'),ty=g('ty'),ms=g('ms');
-  const body=`Name: ${n}\nEmail: ${em}\nPromoting: ${ty}\n\n${ms}`;
-  const a=document.createElement('a');a.href=`mailto:${TO}?subject=${encodeURIComponent('Plan request from '+(n||'website visitor'))}&body=${encodeURIComponent(body)}`;
+  const body=`Name: ${n}\nEmail: ${em}\nService: ${ty}\n\n${ms}`;
+  const a=document.createElement('a');a.href=`mailto:${TO}?subject=${encodeURIComponent('Call request from '+(n||'website visitor'))}&body=${encodeURIComponent(body)}`;
   a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
   const ok=document.getElementById('ok');ok.style.display='block';ok.innerHTML='';
-  const p=document.createElement('p');p.textContent=`Thanks${n?', '+n:''}. Your email app should open with the message ready to send to ${TO}. If it didn't, copy your message and email it to us.`;
-  const b=document.createElement('button');b.type='button';b.className='pill glass';b.textContent='Copy message';
+  const p=document.createElement('p');p.textContent=`Thanks${n?', '+n:''}. Your email app should open with the message ready to send to ${TO}. If it didn't, copy your message and email it to me.`;
+  const b=document.createElement('button');b.type='button';b.className='btn line sm';b.textContent='Copy message';
   b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`To: ${TO}\n${body}`);b.textContent='Copied'}catch(_){b.textContent='Copy failed, select the text above'}});
   ok.append(p,b)});
 
-/* phone menu */
-const hdr=document.getElementById('hdr'),mb=document.getElementById('menuBtn');
-mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
-
 /* hash routing */
-const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view),navLinks=[...document.querySelectorAll('[data-nav]')];
+const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
+const svcIds=SERVICES.map(s=>s.id);
 const route=()=>{const h=location.hash.slice(1);const v=names.includes(h)?h:'home';
   views.forEach(x=>x.classList.toggle('show',x.dataset.view===v));
-  navLinks.forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
-  document.body.dataset.v=v;window.scrollTo(0,0);onScroll();
-  document.querySelectorAll(`[data-view="${v}"] .rv`).forEach(el=>{el.classList.remove('in');io.observe(el)})};
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+  ddBtn.classList.toggle('on',v==='services'||svcIds.includes(v));
+  const svc=SERVICES.find(s=>s.id===v);
+  document.title=v==='home'?'Geek Marketing':(svc?svc.name:v[0].toUpperCase()+v.slice(1))+' | Geek Marketing';
+  window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 }
 </script>
