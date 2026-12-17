@@ -4,521 +4,537 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Geek Marketing</title>
-<meta name="claude:search" content="Website for Geek Marketing, an agency that runs AI-assisted Facebook and Instagram marketing and Meta ads for local campaigns and small businesses. It opens on a simple one-screen welcome, and a menu leads to separate pages for services, campaigns, a comparison, the weekly workflow, the founder and a contact form. Clean white design with gold accents.">
+<meta name="description" content="Geek Marketing runs Facebook and Instagram ads and social media for small businesses and local campaigns. You approve every post before it goes live.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE an agency website pitched to a campaign manager, confident, calm and easy to scan
-   IDEA a clean white campaign brief: plain paper, gold highlights, numbers that stand out
-   PICTURE welcome: a phone running an ad beside a rising gold results chart; How it works: a six-station route with a travelling token
-   COLOUR white ground in both themes (the client asked for white), near-black ink, brand gold #D4AF37 for fills, deep gold #8A6A12 for text
-   TYPE Sora 800 display + Inter text
-   LAYOUT one-screen welcome, then each topic on its own page from the sticky menu */
-:root{color-scheme:light;--bg:#FFFFFF;--bg2:#F8F7F3;--panel:#FFFFFF;--line:#E7E3D8;--ink:#151515;--mute:#56534C;--gold:#D4AF37;--gold2:#E7C866;--goldt:#8A6A12;--tint:#FBF6E6;--navh:63px}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,5.4vw,58px);font-weight:800}
-h2{font-size:clamp(28px,3.6vw,42px);font-weight:700}
-h3{font-size:20px;font-weight:700}
-p{margin:0 0 12px}
-a{color:var(--goldt)}
-sup a{text-decoration:none;font-weight:600}
-.wrap{max-width:none;width:100%;margin:0 auto}
-.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
-.alt{background:var(--bg2);border-block:1px solid var(--line)}
-.mute{color:var(--mute)}
-.small{font-size:13px}
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 1px 12px rgba(0,0,0,.04)}
-nav .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;margin-right:auto}
-.logo img{display:block;height:38px;width:auto}
-.logo span{display:grid;line-height:1;font:800 11px Sora,sans-serif;letter-spacing:.12em;color:var(--ink)}
-.logo span b{font-size:19px;letter-spacing:.1em;color:var(--goldt)}
-nav .links{display:flex;gap:2px;align-items:center}
-nav .links a{color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;white-space:nowrap}
-nav .links a:hover{color:var(--ink);background:var(--bg2)}
-nav .links a.on{color:var(--ink);background:var(--tint);font-weight:600}
-nav .links a.cta.on{background:var(--gold2)}
-nav .cta{margin-left:6px}
-.menu{display:none;min-height:44px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:10px;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;align-items:center;gap:8px}
-.menu i{display:grid;gap:4px}.menu i::before,.menu i::after,.menu i span{content:"";display:block;width:18px;height:2px;background:var(--ink);border-radius:1px}
-.flogo{display:block;width:110px;height:auto;margin-bottom:10px}
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;border:2px solid var(--gold);cursor:pointer;font-size:16px;font-family:inherit}
-.btn.pri{background:var(--gold);color:#151515}
-.btn.pri:hover{background:var(--gold2)}
-.btn.sec{background:#fff;color:var(--ink);border-color:#D9D3C2}
-.btn.sec:hover{border-color:var(--gold)}
-nav .btn{min-height:42px;padding:0 16px;font-size:15px}
-.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--goldt);outline-offset:2px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap}
-/* welcome: one screen, no scrolling */
-.welcome{min-height:calc(100svh - var(--navh));display:grid;align-items:center;padding:clamp(20px,3vh,40px) max(5vw,16px);background:radial-gradient(90% 80% at 85% 30%,#FFF8E1,#FFFFFF 60%)}
-.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
-.welcome h1{font-size:clamp(38px,5.6vw,72px)}
-.welcome h1 b{display:block;color:var(--goldt)}
-.welcome .lede{font-size:clamp(16px,1.5vw,19px);color:var(--mute);max-width:32em;margin:clamp(12px,2vh,20px) 0 clamp(16px,3vh,28px)}
-.art{max-height:62svh;aspect-ratio:16/11;margin-left:auto;width:100%}
-.art svg{display:block;width:100%;height:100%}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(18px,3.5vh,36px)}
-.tiles a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff}
-.tiles a:hover{border-color:var(--gold);background:var(--tint)}
-.tiles b{font:700 15px Sora,sans-serif}
-.tiles span{font-size:13px;color:var(--mute);line-height:1.35}
-/* page heads */
-.ph{padding-bottom:0}
-.ph p.lead{font-size:18px;max-width:40em;margin:16px 0 0}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.fig1{background:#fff;padding:18px 18px 16px}
-.fig1 b{display:block;font:800 clamp(30px,3.4vw,40px)/1 Sora,sans-serif;color:var(--goldt)}
-.fig1 span{display:block;font-size:14px;color:var(--mute);margin-top:8px}
-.next{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px;margin-top:clamp(32px,5vw,56px)}
-/* sections */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:32px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{margin:14px 0 8px}
-.card p{color:var(--mute);font-size:15px;margin:0}
-.ico{width:44px;height:44px;border-radius:10px;background:var(--tint);display:grid;place-items:center}
-.ico svg{width:24px;height:24px;stroke:var(--goldt);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bars{display:grid;gap:12px}
-.br{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:15px}
-.tr{height:14px;background:#EFECE3;border-radius:7px;overflow:hidden}
-.fl{height:100%;background:linear-gradient(90deg,#C9A233,var(--gold));border-radius:7px}
-.br b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.phase{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
-.phase .w{color:var(--goldt);font-weight:700;white-space:nowrap}
-.phase p{margin:4px 0 0;color:var(--mute);font-size:15px}
-.scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--goldt);font-weight:700;font-size:14px}
-td:first-child{color:var(--ink);font-weight:600}
-td{color:var(--mute)}
-tr.us td{background:var(--tint);color:var(--ink)}
-.contact{background:var(--tint)}
-form{display:grid;gap:14px}
-label{font-weight:600;font-size:14px;display:grid;gap:6px}
-input,textarea,select{font:16px Inter,sans-serif;background:#fff;color:var(--ink);border:1px solid #D9D3C2;border-radius:10px;padding:12px 14px;width:100%}
-textarea{min-height:110px;resize:vertical}
-.ok{border:1px solid var(--gold);background:var(--tint);border-radius:10px;padding:14px;display:none}
-.mail{font-weight:700;margin-top:18px}
-.mail a{color:var(--ink);font-size:20px}
-footer{border-top:1px solid var(--line);padding:32px max(5vw,16px);color:var(--mute);font-size:14px;background:var(--bg2)}
-footer .wrap{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer ul a{color:var(--ink);text-decoration:none}
-footer ul a:hover{color:var(--goldt);text-decoration:underline}
-body.home footer{display:none}
-.src{color:var(--mute);max-width:50em;padding-left:22px}
-.src li{margin-bottom:10px}
-[data-view]{display:none}
-[data-view].show{display:block}
-/* how it works */
-.route{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,32px)}
-.stations{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
-.rail{position:absolute;left:8%;right:8%;top:34px;height:4px;background:#ECE6D3;border-radius:2px}
-.tok{position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 6px rgba(212,175,55,.25);left:0;animation:ride 9s linear infinite}
-@keyframes ride{0%{left:0}100%{left:calc(100% - 16px)}}
-.st{text-align:center;position:relative}
-.st .dot{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;background:#fff;border:3px solid var(--gold);display:grid;place-items:center}
-.st .dot svg{width:30px;height:30px;stroke:var(--goldt);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.st.you .dot{background:var(--gold)}
-.st.you .dot svg{stroke:#151515}
-.st b{display:block;font-family:Sora,sans-serif;font-size:16px}
-.st span{display:block;color:var(--mute);font-size:13px;margin-top:4px;line-height:1.4}
-.steps{display:grid;gap:16px;margin-top:32px}
-.step{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,16em);gap:20px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
-.step .n{width:52px;height:52px;border-radius:12px;background:var(--gold);color:#151515;font:800 22px Sora,sans-serif;display:grid;place-items:center}
-.step p{color:var(--mute);font-size:15px;margin:6px 0 0}
-.step .out{border-left:2px solid var(--gold);padding-left:14px;font-size:14px;color:var(--mute)}
-.step .out b{display:block;color:var(--ink);margin-bottom:4px}
-.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:10px;background:#EFECE3}
-.mix i{background:var(--gold)}
-.mix em{background:#3A3833}
-.key{display:flex;gap:14px;font-size:13px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
-.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.phone{max-width:320px;margin:0 auto;background:#151515;border-radius:36px;padding:12px;box-shadow:0 24px 50px -24px rgba(0,0,0,.35)}
-.scr{background:#F8F7F3;border-radius:26px;padding:16px;min-height:480px;display:flex;flex-direction:column;gap:12px}
-.msg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px}
-.msg .post{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
-.msg .img{height:92px;border-radius:8px;background:linear-gradient(135deg,#C9A233,var(--gold) 60%,var(--gold2));display:grid;place-items:center;color:#151515;font:800 17px Sora,sans-serif;text-align:center;padding:8px}
-.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.acts button{min-height:44px;border-radius:10px;border:1px solid #D9D3C2;background:#fff;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
-.acts button.y{background:var(--gold);border-color:var(--gold)}
-.status{font-size:13px;color:var(--goldt);font-weight:600;min-height:20px}
-.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.day{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
-.day b{color:var(--goldt);font-family:Sora,sans-serif}
-.day p{font-size:14px;color:var(--mute);margin:6px 0 0}
-.rules{padding-left:20px}
-.rules li{margin-bottom:10px;color:var(--mute)}
-.rules b{color:var(--ink)}
-/* about */
-.me{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,64px);align-items:center}
-.shot{position:relative;max-width:440px;width:100%;margin:0 auto}
-.shot img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:4px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.12);position:relative;z-index:1}
-.shot::before{content:"";position:absolute;inset:18px -18px -18px 18px;border-radius:20px;background:linear-gradient(135deg,var(--gold2),var(--gold))}
-.role{font:700 22px Sora,sans-serif;color:var(--goldt);margin:14px 0 6px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.tags span{border:1px solid #EEDFAE;background:var(--tint);color:var(--ink);border-radius:20px;padding:6px 14px;font-size:14px}
-.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.edu div{background:#fff;padding:18px}
-.edu b{display:block;color:var(--goldt);font:700 13px Inter,sans-serif;margin-bottom:6px}
-.edu span{font:700 19px/1.25 Sora,sans-serif}
-@media(max-width:1100px){nav .links a{padding:10px 8px;font-size:14px}}
-@media(max-width:900px){.me,.wgrid{grid-template-columns:minmax(0,1fr)}.art{display:none}.edu{grid-template-columns:minmax(0,1fr)}.split,.head{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.step{grid-template-columns:52px minmax(0,1fr)}.step .out{grid-column:2}.week{grid-template-columns:repeat(auto-fit,minmax(9em,1fr))}.welcome{text-align:left}}
-@media(max-width:960px){
- nav .wrap{flex-wrap:wrap}
- .menu{display:inline-flex}
- nav .links{display:none;order:3;width:100%;flex-direction:column;align-items:stretch;padding:6px 0 4px;border-top:1px solid var(--line)}
- nav.open .links{display:flex}
- nav .links a{padding:12px;font-size:16px}
- nav .cta{margin:6px 0 0}
+/* Gold and black. Big clear headline, big clickable cards, one service per page. */
+:root{
+  --bg:#0A0A0C;--bg2:#121215;--card:#16161A;--card2:#1C1C21;--line:#2A2A30;
+  --ink:#F5F2EA;--mute:#B3AEA2;--dim:#7E796E;
+  --gold:#D4AF37;--gold2:#F0D27A;--goldd:#9C7B1C;
+  --sans:Inter,-apple-system,"Segoe UI",Roboto,system-ui,sans-serif;
+  --pad:clamp(20px,5vw,72px);--r:20px;
 }
-@media(max-width:760px){.stations{grid-template-columns:minmax(0,1fr);gap:14px}.rail{left:35px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.tok{left:-6px;top:0;animation:rideV 9s linear infinite}@keyframes rideV{0%{top:0}100%{top:calc(100% - 16px)}}.st{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;text-align:left;align-items:center}.st .dot{margin:0}}
-@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.tiles a{padding:10px 12px}.tiles span{display:none}.shot{max-width:min(280px,calc(100% - 14px));margin:0}.shot::before{inset:10px -10px -10px 10px}.grid3{grid-template-columns:minmax(0,1fr)}.br{grid-template-columns:minmax(0,1fr) 4em}.br .tr{grid-column:1/-1;grid-row:2}.phase{grid-template-columns:minmax(0,1fr);gap:2px}table{font-size:13px}th,td{padding:8px 6px}.logo span{display:none}}
-@media(prefers-reduced-motion:reduce){.tok{animation:none}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,12,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.03em}
+.brand img{width:34px;height:30px}.brand b{color:var(--gold)}
+.links{display:flex;align-items:center;gap:6px;list-style:none;font-size:15px;font-weight:500}
+.links>li>a,.links>li>button{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:10px;color:var(--mute);transition:.2s}
+.links>li>a:hover,.links>li>button:hover,.links a.on,.links button.on{color:var(--ink);background:var(--card)}
+.dd{position:relative}
+.dd>button svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;transition:transform .2s}
+.dd.open>button svg{transform:rotate(180deg)}
+.ddm{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;padding:8px;border-radius:16px;background:#141417;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);display:none}
+.dd.open .ddm{display:grid}
+.ddm a{display:block;padding:12px 14px;border-radius:10px}
+.ddm a:hover{background:var(--card2)}
+.ddm a b{display:block;font-size:15px}.ddm a span{font-size:13px;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;border-radius:12px;font-weight:700;font-size:15.5px;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.gold{background:var(--gold);color:#141005}.btn.gold:hover{background:var(--gold2)}
+.btn.line{border:1.5px solid var(--line);background:var(--card)}.btn.line:hover{border-color:var(--gold)}
+.btn.sm{padding:10px 18px;font-size:14.5px}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line)}
+.menu span{display:block;width:18px;height:2px;margin:4px auto;background:var(--ink)}
+
+/* views */
+[data-view]{display:none}[data-view].show{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;text-align:center;padding:clamp(90px,14vh,150px) var(--pad) clamp(70px,10vh,110px);background:radial-gradient(70% 70% at 50% 0%,rgba(212,175,55,.22),transparent 70%)}
+.hero h1{font-size:clamp(46px,7.4vw,108px);line-height:.98;letter-spacing:-.05em;font-weight:800}
+.hero h1 span{display:block}
+.hero h1 .g{color:var(--gold)}
+.hero p{margin:26px auto 36px;max-width:600px;color:var(--mute);font-size:19px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .trust{margin:34px 0 0;max-width:none;font-size:14px;color:var(--dim)}
+
+/* sections */
+.blk{padding:clamp(70px,11vh,120px) 0}
+.blk.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.h2{font-size:clamp(32px,4.2vw,52px);line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.h2 .g{color:var(--gold)}
+.lead{color:var(--mute);font-size:18px;max-width:640px;margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+
+/* service cards */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.scard{display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
+.scard:hover{transform:translateY(-4px);border-color:var(--gold)}
+.scard .body{padding:26px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.scard h3{font-size:24px;letter-spacing:-.03em}
+.scard p{color:var(--mute)}
+.scard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px}
+.price{font-weight:800;color:var(--gold2)}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px}
+.go::after{content:"\2192";transition:transform .2s}.scard:hover .go::after{transform:translateX(4px)}
+
+/* photo placeholders */
+.ph{position:relative;aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#1a1a1f 0 14px,#17171b 14px 28px);border-bottom:1.5px dashed #3a3524;display:grid;place-items:center;text-align:center;color:var(--dim);font-size:13px;font-weight:600;padding:16px}
+.ph.box{border:1.5px dashed #3a3524;border-radius:var(--r);aspect-ratio:4/3}
+.ph.sq{aspect-ratio:1}
+.gallery .ph.sq{border:1.5px dashed #3a3524;border-radius:16px}
+
+/* results */
+.vis{line-height:0;border-bottom:1.5px solid var(--line)}
+.vis svg{width:100%;height:auto;display:block;aspect-ratio:16/9}
+.vis.sq svg{aspect-ratio:1}
+.vis.box{border:1.5px solid var(--line);border-radius:var(--r);overflow:hidden}.vis.box svg{aspect-ratio:4/3}
+.gallery .vis.sq{border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.herovis{max-width:1100px;margin:56px auto 0}.herovis svg{width:100%;height:auto;display:block}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rcard{border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);overflow:hidden}
+.rcard .body{padding:22px}
+.rcard b{display:block;font-size:30px;letter-spacing:-.04em;color:var(--gold)}
+.rcard span{color:var(--mute);font-size:14.5px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{padding:28px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line)}
+.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:var(--gold);color:#141005;margin-bottom:18px}
+.step h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.step p{color:var(--mute);font-size:15px}
+
+/* about strip */
+.me{display:grid;grid-template-columns:160px 1fr auto;gap:36px;align-items:center;padding:32px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line)}
+.me img{width:160px;height:160px;border-radius:18px;object-fit:cover}
+.me h2{font-size:28px;letter-spacing:-.03em;margin-bottom:8px}
+.me p{color:var(--mute)}
+
+/* cta */
+.cta{text-align:center;padding:clamp(40px,6vw,72px) var(--pad);border-radius:24px;background:linear-gradient(135deg,#2a2210,#141210 70%);border:1.5px solid #4a3d16}
+.cta p{color:var(--mute);margin:12px auto 28px;max-width:520px}
+
+/* service page */
+.shero{padding:clamp(60px,9vh,100px) 0 40px;background:radial-gradient(60% 80% at 20% 0%,rgba(212,175,55,.16),transparent 70%)}
+.shero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.crumb{font-size:14px;color:var(--dim);margin-bottom:18px}.crumb a:hover{color:var(--gold2)}
+.shero h1{font-size:clamp(40px,5.4vw,70px);line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.pricebox{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:28px;padding:20px 22px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.pricebox small{display:block;color:var(--dim);font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+.pricebox b{font-size:28px;letter-spacing:-.04em;color:var(--gold)}
+.pricebox .sp{flex:1}
+.incl{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;list-style:none}
+.incl li{padding:18px 20px 18px 54px;position:relative;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:600}
+.incl li::before{content:"";position:absolute;left:20px;top:21px;width:20px;height:20px;border-radius:50%;background:var(--gold)}
+.incl li::after{content:"";position:absolute;left:26px;top:27px;width:8px;height:4px;border-left:2px solid #141005;border-bottom:2px solid #141005;rotate:-45deg}
+.incl li span{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.others{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.others a{padding:20px 22px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);font-weight:700;transition:.2s;display:flex;justify-content:space-between}
+.others a::after{content:"\2192";color:var(--gold)}
+.others a:hover{border-color:var(--gold)}
+
+/* about + contact */
+.aboutp{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:center}
+.aboutp img{border-radius:24px;aspect-ratio:1;object-fit:cover;border:1.5px solid var(--line)}
+.aboutp p{color:var(--mute);font-size:17px;margin-top:14px}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 30px}
+.facts span{padding:8px 14px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);font-size:14px;font-weight:500}
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+form{padding:32px;border-radius:var(--r);background:var(--card);border:1.5px solid var(--line);display:grid;gap:16px}
+label{display:grid;gap:7px;font-size:14px;color:var(--mute);font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:#0E0E11;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
+textarea{min-height:130px;resize:vertical}
+.hp{position:absolute;left:-9999px}
+#ok{display:none;padding:16px;border-radius:12px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.4);font-size:14px}
+#ok .btn{margin-top:10px}
+.note{font-size:13.5px;color:var(--dim);margin-top:14px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:52px 0 26px;margin-top:60px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+.fgrid p{color:var(--dim);font-size:14px;margin-top:10px;max-width:300px}
+.fcol{display:grid;gap:8px;align-content:start;font-size:14.5px;color:var(--mute)}
+.fcol b{color:var(--ink);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.fcol a:hover{color:var(--gold2)}
+.fbase{display:flex;justify-content:space-between;gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);flex-wrap:wrap}
+
+@media (max-width:960px){
+  .links{position:fixed;inset:70px 12px auto 12px;flex-direction:column;align-items:stretch;gap:2px;padding:10px;border-radius:18px;background:#121215;border:1px solid var(--line);display:none;max-height:calc(100vh - 90px);overflow:auto}
+  header.open .links{display:flex}
+  .links>li>a,.links>li>button{width:100%;font-size:17px;padding:14px}
+  .ddm{position:static;min-width:0;box-shadow:none;border:0;background:none;padding:0 0 6px 10px}
+  .menu{display:block}.nav>.btn{display:none}
+  .svc,.res,.steps,.incl,.gallery,.others{grid-template-columns:1fr}
+  .me{grid-template-columns:1fr}.me img{width:120px;height:120px}
+  .shero .grid,.aboutp,.contact,.fgrid{grid-template-columns:1fr}
+}
+@media (min-width:600px) and (max-width:960px){.res,.gallery,.others{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body class="home">
-<nav id="nav"><div class="wrap">
-  <a class="logo" href="#home" aria-label="Geek Marketing home"><img src="mark-light.svg" alt="" width="44" height="38"><span><b>GEEK</b>MARKETING</span></a>
-  <button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="links"><i><span></span></i>Menu</button>
-  <div class="links" id="links">
-    <a href="#home" data-nav="home">Home</a>
-    <a href="#services" data-nav="services">Services</a>
-    <a href="#campaigns" data-nav="campaigns">Campaigns</a>
-    <a href="#compare" data-nav="compare">How we compare</a>
-    <a href="#how-it-works" data-nav="how-it-works">How it works</a>
-    <a href="#about" data-nav="about">Who am I</a>
-    <a class="btn pri cta" href="#contact" data-nav="contact">Contact</a>
-  </div>
-</div></nav>
+<body>
+
+<header id="hdr">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#" data-nav="home"><img src="mark.svg" alt="" width="34" height="30"><span>Geek<b>.</b></span></a>
+    <ul class="links" id="links">
+      <li class="dd" id="dd">
+        <button id="ddBtn" aria-expanded="false" aria-controls="ddm">Services <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="ddm" id="ddm"></div>
+      </li>
+      <li><a href="#results" data-nav="results">Results</a></li>
+      <li><a href="#about" data-nav="about">About</a></li>
+      <li><a href="#contact" data-nav="contact">Contact</a></li>
+    </ul>
+    <a class="btn gold sm" href="#contact">Book a free call</a>
+    <button class="menu" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
+  </nav>
+</header>
 
 <main>
-<!-- HOME: one screen -->
+<!-- HOME -->
 <div data-view="home">
-  <section class="welcome"><div class="wrap wgrid">
-    <div>
-      <h1>Welcome to <b>Geek Marketing</b></h1>
-      <p class="lede">Facebook and Instagram marketing for local campaigns and small businesses. AI does the research and drafts, and you approve every post from your phone.</p>
-      <div class="ctas"><a class="btn pri" href="#contact">Book a strategy call</a><a class="btn sec" href="#how-it-works">See how it works</a></div>
-      <div class="tiles" id="tiles"></div>
+  <section class="hero">
+    <h1><span>Social Media,</span><span>Meta Ads,</span><span class="g">Made Simple.</span></h1>
+    <p>I run Facebook and Instagram ads and social media for small businesses and local campaigns, so you don't have to learn Ads Manager yourself.</p>
+    <div class="row">
+      <a class="btn gold" href="#contact">Book a free call</a>
+      <a class="btn line" href="#services">See services and prices</a>
     </div>
-    <div class="art" id="heroArt"></div>
-  </div></section>
-</div>
+    <p class="trust">You approve every post and ad before it goes live.</p>
+    <div class="herovis" id="heroVis"></div>
+  </section>
 
-<!-- SERVICES -->
-<div data-view="services">
-  <section class="band ph"><div class="wrap">
-    <h1>Services</h1>
-    <p class="lead mute">One team for the research, the content, the ads and the report. You keep the final say on every post.</p>
-  </div></section>
-  <section class="band"><div class="wrap">
-    <div class="grid3" id="svc"></div>
-  </div></section>
-  <section class="band alt"><div class="wrap split">
-    <div>
-      <h2>Where the time goes, and what AI takes off your plate</h2>
-      <p class="mute" style="margin-top:14px">Social media professionals say time saved is the main way they judge AI tools (54%).<sup><a href="#sources">4</a></sup> These bars show how our workflow splits each job between the AI and your team.</p>
-      <p class="small mute">Our planned split per step, an estimate, not a measured result.</p>
+  <section class="blk">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Services</span><h2 class="h2">What I can do <span class="g">for you.</span></h2></div>
+        <a class="btn line sm" href="#contact">Not sure which? Ask me</a>
+      </div>
+      <div class="svc" id="homeSvc"></div>
     </div>
-    <div class="bars" id="splitBars"></div>
-  </div></section>
-  <section class="band"><div class="wrap">
-    <div class="head"><h2>Why Facebook and Instagram</h2><p class="mute">Most of your neighbors are already there, and ads are cheap to test.</p></div>
-    <div class="figs">
-      <div class="fig1"><b>71%</b><span>of U.S. adults use Facebook<sup><a href="#sources">1</a></sup></span></div>
-      <div class="fig1"><b>80%</b><span>of adults aged 30&ndash;49 use it<sup><a href="#sources">1</a></sup></span></div>
-      <div class="fig1"><b>1.71%</b><span>average Facebook click-through rate, traffic ads<sup><a href="#sources">2</a></sup></span></div>
-      <div class="fig1"><b>$0.70</b><span>average cost per click, traffic ads<sup><a href="#sources">2</a></sup></span></div>
-      <div class="fig1"><b>72%</b><span>of marketers say AI-made social content performs better<sup><a href="#sources">3</a></sup></span></div>
-    </div>
-    <div class="next"><a class="btn sec" href="#home">&larr; Home</a><a class="btn pri" href="#campaigns">Next: Campaigns &rarr;</a></div>
-  </div></section>
-</div>
+  </section>
 
-<!-- CAMPAIGNS -->
-<div data-view="campaigns">
-  <section class="band"><div class="wrap split">
-    <div>
-      <h1>Built for local campaigns</h1>
-      <p class="mute" style="margin-top:14px;font-size:18px">School board, city council and advocacy campaigns live or die on name recognition and turnout. In Fairfax County's 2023 election, 41% of registered voters cast a ballot.<sup><a href="#sources">5</a></sup> We reach the district's voters 18+ by where they live, then remind supporters to vote.</p>
-      <p class="mute">Every political ad we run carries Meta's verified &ldquo;Paid for by&rdquo; disclaimer and follows Virginia's disclosure rules.<sup><a href="#sources">6</a></sup></p>
-      <div class="ctas" style="margin-top:20px"><a class="btn pri" href="#contact">Plan a campaign</a></div>
+  <section class="blk alt">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="eyebrow">Results</span><h2 class="h2">Real ads. <span class="g">Real numbers.</span></h2></div>
+        <a class="btn line sm" href="#results">See all results</a>
+      </div>
+      <div class="res" id="homeRes"></div>
     </div>
-    <div>
-      <div class="phase"><div class="w">Months 1&ndash;3</div><div><b>Introduce the candidate</b><p>Meta authorization, page set-up, 3&ndash;4 posts a week, small follower ads inside the district.</p></div></div>
-      <div class="phase"><div class="w">Summer</div><div><b>Persuade on the issues</b><p>One message pillar at a time, short videos to camera, 3&ndash;5 ad versions tested and the best kept.</p></div></div>
-      <div class="phase"><div class="w">Final 8 weeks</div><div><b>Get out the vote</b><p>Early voting and polling place reminders to people who engaged, all ads live before Meta's pre-election cut-off.</p></div></div>
-      <div class="phase"><div class="w">Every week</div><div><b>Report</b><p>Reach in the district, click-through rate, cost per click, sign-ups and RSVPs.</p></div></div>
+  </section>
+
+  <section class="blk">
+    <div class="wrap">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2" style="margin-bottom:40px">From first call to <span class="g">first ad.</span></h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Free 30-minute call</h3><p>Tell me what you're promoting and who you need to reach.</p></div>
+        <div class="step"><div class="n">2</div><h3>Your plan</h3><p>A short plan, sample posts and a starting ad budget. Yours to keep either way.</p></div>
+        <div class="step"><div class="n">3</div><h3>You approve, I run it</h3><p>Ads and posts go live after you say yes. You get a plain report every week.</p></div>
+      </div>
     </div>
-  </div>
-  <div class="wrap"><div class="next"><a class="btn sec" href="#services">&larr; Services</a><a class="btn pri" href="#compare">Next: How we compare &rarr;</a></div></div>
+  </section>
+
+  <section class="blk" style="padding-top:0">
+    <div class="wrap">
+      <div class="me">
+        <img src="headshot.jpg" alt="Joshua Osei-Nimoh" width="160" height="160">
+        <div><h2>Hi, I'm Joshua.</h2><p>I started Geek Marketing to help small businesses and local campaigns get seen on Facebook and Instagram without paying for a big agency. I set up and run every account myself, so you always know who to call.</p></div>
+        <a class="btn line" href="#about">More about me</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" style="padding-top:0">
+    <div class="wrap"><div class="cta">
+      <h2 class="h2">Ready to get seen?</h2>
+      <p>Book a free 30-minute call. You'll leave with a plan, even if you don't hire me.</p>
+      <div class="row"><a class="btn gold" href="#contact">Book a free call</a><a class="btn line" href="mailto:nimoh.joshua@gmail.com">Email me</a></div>
+    </div></div>
   </section>
 </div>
 
-<!-- COMPARE -->
-<div data-view="compare">
-  <section class="band"><div class="wrap">
-    <div class="head"><h1>How we compare</h1><p class="mute">We studied how AI marketing agencies and social tools work today. The best ones draft with AI and keep a person approving every post.<sup><a href="#sources">7</a></sup></p></div>
-    <div class="scroll"><table class="stack">
-      <thead><tr><th>Option</th><th>Who writes the posts</th><th>Approval</th><th>Speed</th><th>Local voter research</th></tr></thead>
-      <tbody>
-        <tr><td>Do it yourself</td><td>You, when you find time</td><td>None needed</td><td>Slow</td><td>Rarely</td></tr>
-        <tr><td>Scheduling tool</td><td>You, with some AI help</td><td>Often only on top plans</td><td>Medium</td><td>No</td></tr>
-        <tr><td>Traditional agency</td><td>Agency staff</td><td>Email back-and-forth</td><td>Days per round</td><td>Sometimes</td></tr>
-        <tr class="us"><td>Geek Marketing</td><td>AI, from weekly research</td><td>One tap on your phone</td><td>Batch ready each week</td><td>Every month</td></tr>
-      </tbody>
-    </table></div>
-    <div class="next"><a class="btn sec" href="#campaigns">&larr; Campaigns</a><a class="btn pri" href="#how-it-works">Next: How it works &rarr;</a></div>
+<!-- SERVICES OVERVIEW -->
+<div data-view="services">
+  <section class="shero"><div class="wrap">
+    <span class="eyebrow">Services</span>
+    <h1>Pick what you need.</h1>
+    <p class="lead">Each service has its own page with the price, what's included and how it works.</p>
   </div></section>
+  <div class="wrap"><div class="svc" id="allSvc"></div></div>
 </div>
 
-<!-- HOW IT WORKS -->
-<div data-view="how-it-works">
-  <section class="band"><div class="wrap">
-    <h1 style="max-width:16em">How the Geek Marketing workflow runs every week</h1>
-    <p class="mute" style="font-size:18px;max-width:40em;margin:16px 0 28px">Six steps. Each AI role does one job and hands its work to the next. Step five is always a person.</p>
-    <div class="route">
-      <div class="stations" id="stations"><div class="rail"><div class="tok"></div></div></div>
-    </div>
-    <div class="steps" id="steps"></div>
-  </div></section>
+<!-- one view per service, filled by script -->
+<div id="svcViews"></div>
 
-  <section class="band alt"><div class="wrap split">
-    <div>
-      <h2>Approve from your phone</h2>
-      <p class="mute" style="margin-top:14px">Each finished post arrives as a message with the design, the caption and the planned time. Tap approve and it's scheduled. Tap edit to change the design or words, then send it back. Tap reject and it never runs.</p>
-      <p class="mute">Try the buttons on the sample message.</p>
-      <ul class="rules">
-        <li><b>The AI can:</b> research, draft, design, organize the calendar and prepare ads.</li>
-        <li><b>The AI cannot:</b> publish, spend ad money or reply to people without a yes.</li>
-        <li><b>Political ads:</b> verified &ldquo;Paid for by&rdquo; disclaimer, and any AI-altered photo or video disclosed as Meta requires.<sup><a href="#sources">6</a></sup></li>
-      </ul>
-    </div>
-    <div class="phone"><div class="scr">
-      <div class="small mute">Geek Marketing &middot; approvals</div>
-      <div class="msg">New post ready for Thursday 6:30 pm, Facebook + Instagram
-        <div class="post"><div class="img">Class sizes: what I'll change in my first 90 days</div><p class="small" style="margin:8px 0 0">Carousel, 5 slides. Angle: class sizes. Hook tested against 3 others.</p></div>
-        <div class="acts"><button class="y" data-a="Approved. Scheduled for Thursday 6:30 pm.">Approve</button><button data-a="Opened in the design editor. Send it back when you're done.">Edit</button><button data-a="Rejected. This post will not run.">Reject</button></div>
-      </div>
-      <div class="status" id="st" role="status"></div>
-      <div class="msg">Weekly report: reach in district up, best post was Monday's video.</div>
-    </div></div>
+<!-- RESULTS -->
+<div data-view="results">
+  <section class="shero"><div class="wrap">
+    <span class="eyebrow">Results</span>
+    <h1>Ads I've run and <span style="color:var(--gold)">what they did.</span></h1>
+    <p class="lead">The numbers I report every week. The charts below are examples until real client results are added.</p>
   </div></section>
-
-  <section class="band"><div class="wrap">
-    <div class="head"><h2>A normal week</h2><p class="mute">Most of the work happens before you see anything. Your part is about 15 minutes of approvals.</p></div>
-    <div class="week" id="week"></div>
-    <div class="next"><a class="btn sec" href="#compare">&larr; How we compare</a><a class="btn pri" href="#about">Next: Who am I &rarr;</a></div>
-  </div></section>
+  <div class="wrap"><div class="res" id="allRes"></div>
+    <div class="row" style="margin-top:48px"><a class="btn gold" href="#contact">Get results like these</a></div></div>
 </div>
 
-<!-- WHO AM I -->
+<!-- ABOUT -->
 <div data-view="about">
-  <section class="band"><div class="wrap me">
-    <div class="shot"><img src="headshot.jpg" alt="Headshot of Joshua Osei-Nimoh" width="640" height="640"></div>
-    <div>
-      <h1>Who am I</h1>
-      <p class="role">Joshua Osei-Nimoh, founder of Geek Marketing</p>
-      <p class="mute" style="font-size:18px">I'm a student at Old Dominion University, majoring in Cybersecurity with a minor in Public Health. I started Geek Marketing to bring AI-powered social media marketing to local campaigns, small businesses and community organizations.</p>
-      <div class="tags"><span>Social media marketing</span><span>Facebook &amp; Instagram ads</span><span>AI-powered workflows</span><span>Content strategy</span><span>Audience research</span><span>Cybersecurity</span><span>Health communication</span></div>
-      <div class="ctas"><a class="btn pri" href="#contact">Work with me</a><a class="btn sec" href="#how-it-works">See my workflow</a></div>
+  <section class="shero"><div class="wrap">
+    <div class="aboutp">
+      <img src="headshot.jpg" alt="Headshot of Joshua Osei-Nimoh" width="640" height="640">
+      <div><span class="eyebrow">About</span>
+        <h1>Hi, I'm Joshua.</h1>
+        <p>I'm the founder of Geek Marketing and a student at Old Dominion University, majoring in Cybersecurity with a minor in Public Health.</p>
+        <p>A lot of small businesses and local campaigns know they should be advertising on Facebook and Instagram, but they don't have time to learn Ads Manager or the budget for a big agency. That's who I work for. I build the ads, run them, keep your accounts secure and tell you plainly what's working.</p>
+        <div class="facts"><span>Old Dominion University</span><span>Cybersecurity major</span><span>Public Health minor</span><span>Fairfax County, VA</span></div>
+        <div class="row" style="justify-content:flex-start"><a class="btn gold" href="#contact">Work with me</a><a class="btn line" href="#services">See services</a></div>
+      </div>
     </div>
-  </div></section>
-
-  <section class="band alt"><div class="wrap">
-    <div class="edu">
-      <div><b>School</b><span>Old Dominion University</span></div>
-      <div><b>Major</b><span>Cybersecurity</span></div>
-      <div><b>Minor</b><span>Public Health</span></div>
-    </div>
-  </div></section>
-
-  <section class="band"><div class="wrap">
-    <div class="head"><h2>What I bring to your campaign</h2><p class="mute">Three fields that fit together better than they sound.</p></div>
-    <div class="grid3">
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Marketing and AI</h3><p>I build AI-powered workflows that research an audience, draft posts and ads, and send every piece for approval before it runs.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Cybersecurity</h3><p>Your pages and ad accounts are worth protecting. I set up access with care: two-factor sign-in, the fewest admins needed, and no shared passwords.</p></div>
-      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/></svg></div><h3>Public health</h3><p>Public health teaches how to reach a community with a clear message and get people to act. That's the same job as a good campaign post.</p></div>
-    </div>
-    <div class="next"><a class="btn sec" href="#how-it-works">&larr; How it works</a><a class="btn pri" href="#contact">Next: Contact &rarr;</a></div>
   </div></section>
 </div>
 
 <!-- CONTACT -->
 <div data-view="contact">
-  <section class="band contact"><div class="wrap split">
-    <div>
-      <h1>Tell us about your campaign</h1>
-      <p class="mute" style="margin-top:14px;font-size:18px">We'll send a short plan for your audience, a sample week of posts and a starting ad budget, then go through it on a 30-minute call.</p>
-      <p class="mail">Or email us directly:<br><a href="mailto:nimoh.joshua@gmail.com">nimoh.joshua@gmail.com</a></p>
-      <p class="small mute">Sample plans use public benchmarks. We never promise vote counts or results.</p>
+  <section class="shero"><div class="wrap">
+    <div class="contact">
+      <div><span class="eyebrow">Contact</span>
+        <h1>Book a free call.</h1>
+        <p class="lead">Tell me a little about what you're promoting. I'll reply within a day to set up a 30-minute call.</p>
+        <p class="lead" style="margin-top:22px">Or email me: <a href="mailto:nimoh.joshua@gmail.com" style="color:var(--gold2);font-weight:700">nimoh.joshua@gmail.com</a></p>
+        <p class="note">I never promise vote counts or sales numbers. I'll show you real benchmarks and real results instead.</p>
+      </div>
+      <form id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
+        <label>Name<input id="nm" name="name" required autocomplete="name"></label>
+        <label>Email<input id="em" name="email" type="email" required autocomplete="email"></label>
+        <label>Which service?<select id="ty" name="type"></select></label>
+        <label>What are you promoting?<textarea id="ms" name="message"></textarea></label>
+        <button class="btn gold" type="submit">Send</button>
+        <div id="ok" role="status"></div>
+      </form>
     </div>
-    <form id="f" class="card" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-      <input type="hidden" name="form-name" value="contact">
-      <p hidden><label>Leave this empty<input name="bot-field"></label></p>
-      <label for="nm">Name<input id="nm" name="name" required autocomplete="name"></label>
-      <label for="em">Email<input id="em" name="email" type="email" required autocomplete="email"></label>
-      <label for="ty">What are you promoting?<select id="ty" name="promoting"><option>Political or advocacy campaign</option><option>Local business</option><option>Nonprofit</option><option>Other</option></select></label>
-      <label for="ms">What do you need?<textarea id="ms" name="message" placeholder="e.g. School board race, district-wide Facebook ads from spring to November"></textarea></label>
-      <button class="btn pri" type="submit">Request my plan</button>
-      <div class="ok" id="ok" role="status"></div>
-    </form>
-  </div></section>
-</div>
-
-<!-- SOURCES -->
-<div data-view="sources">
-  <section class="band"><div class="wrap">
-    <h1>Sources</h1>
-    <p class="lead mute" style="margin:16px 0 24px">The numbers on this site come from these reports.</p>
-    <ol class="src">
-      <li>Pew Research Center, Americans' Social Media Use 2025 (Nov. 2025).</li>
-      <li>WordStream, Facebook Ads Benchmarks 2025, traffic campaigns, all industries.</li>
-      <li>HubSpot, 2025 Social Media Trends Report, 1,100+ marketers.</li>
-      <li>Metricool, The Impact of AI in Social Media, 2026 report, 700+ social media professionals.</li>
-      <li>Fairfax County Office of Elections, Nov. 7, 2023 results (unofficial), 41.14% turnout of 787,166 registered.</li>
-      <li>Meta, Ads about Social Issues, Elections or Politics policy; Code of Virginia, Title 24.2, Chapter 9.5.</li>
-      <li>Cloud Campaign, Best AI social media management tools for agencies (2026).</li>
-    </ol>
-    <div class="next"><a class="btn sec" href="#home">&larr; Home</a></div>
   </div></section>
 </div>
 </main>
 
 <footer><div class="wrap">
-  <div><img class="flogo" src="logo-light.svg" alt="Geek Marketing logo" width="110" height="131">AI-powered social media and Meta ads.</div>
-  <ul>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#campaigns">Campaigns</a></li>
-    <li><a href="#compare">How we compare</a></li>
-    <li><a href="#how-it-works">How it works</a></li>
-    <li><a href="#about">Who am I</a></li>
-    <li><a href="#contact">Contact</a></li>
-    <li><a href="#sources">Sources</a></li>
-  </ul>
-  <div>Fairfax County, Virginia<br><a href="mailto:nimoh.joshua@gmail.com">nimoh.joshua@gmail.com</a></div>
+  <div class="fgrid">
+    <div><a class="brand" href="#"><img src="mark.svg" alt="" width="34" height="30"><span>Geek<b>.</b></span></a><p>Facebook and Instagram ads and social media for small businesses and local campaigns.</p></div>
+    <div class="fcol" id="fSvc"><b>Services</b></div>
+    <div class="fcol"><b>Contact</b><a href="#contact">Book a free call</a><a href="mailto:nimoh.joshua@gmail.com">nimoh.joshua@gmail.com</a><span>Fairfax County, Virginia</span><a href="#about">About</a></div>
+  </div>
+  <div class="fbase"><span>© <span id="yr"></span> Geek Marketing</span><span>Every post approved by you.</span></div>
 </div></footer>
 
 <script>
 {
-const tiles=[['services','Services','What we run for you'],['campaigns','Campaigns','School board and local races'],['compare','How we compare','Us vs. agencies and tools'],['how-it-works','How it works','The six-step weekly workflow'],['about','Who am I','Meet the founder'],['contact','Contact','Get a plan for your campaign']];
-document.getElementById('tiles').innerHTML=tiles.map(t=>`<a href="#${t[0]}"><b>${t[1]}</b><span>${t[2]}</span></a>`).join('');
+/* Branded mockup visuals (inline SVG, gold on black). All are examples, not real client work. */
+let VZ=0;
+const V=(()=>{
+const G='#D4AF37',G2='#F0D27A',GD='#9C7B1C',INK='#F5F2EA',MUTE='#8E897E',C1='#16161A',C2='#1F1F24',C3='#2A2A30';
+const font='font-family="Inter,Arial,sans-serif"';
+const defs=id=>`<defs>
+<radialGradient id="${id}bg" cx="50%" cy="0%" r="90%"><stop offset="0" stop-color="#3a2e0e"/><stop offset=".55" stop-color="#121214"/><stop offset="1" stop-color="#0c0c0e"/></radialGradient>
+<linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${GD}"/><stop offset=".55" stop-color="${G}"/><stop offset="1" stop-color="${G2}"/></linearGradient>
+<linearGradient id="${id}gv" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${GD}"/><stop offset="1" stop-color="${G2}"/></linearGradient>
+<filter id="${id}sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".6"/></filter>
+<pattern id="${id}dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" opacity=".06"/></pattern>
+</defs>`;
+const bg=(id,w,h)=>`<rect width="${w}" height="${h}" fill="url(#${id}bg)"/><rect width="${w}" height="${h}" fill="url(#${id}dots)"/>`;
+const tag=(x,y,t)=>`<g ${font}><rect x="${x}" y="${y}" width="${t.length*6.6+20}" height="22" rx="11" fill="#000" opacity=".55" stroke="${C3}"/><text x="${x+10}" y="${y+15}" font-size="11" font-weight="600" fill="${MUTE}" letter-spacing=".5">${t}</text></g>`;
+const chip=(x,y,w,label,val,id)=>`<g filter="url(#${id}sh)" ${font}><rect x="${x}" y="${y}" width="${w}" height="58" rx="14" fill="${C1}" stroke="${C3}"/><text x="${x+16}" y="${y+22}" font-size="11.5" fill="${MUTE}" font-weight="600">${label}</text><text x="${x+16}" y="${y+45}" font-size="20" fill="${G}" font-weight="800" letter-spacing="-.5">${val}</text></g>`;
+/* phone frame with content drawn by fn(x,y,w,h) */
+const phone=(x,y,w,h,id,fn)=>`<g filter="url(#${id}sh)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.14}" fill="#08080a" stroke="#34343a" stroke-width="2"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="${w*.11}" fill="${C1}"/><rect x="${x+w/2-22}" y="${y+14}" width="44" height="8" rx="4" fill="#08080a"/>${fn(x+8,y+28,w-16,h-44)}</g>`;
+/* facebook-style ad inside a box */
+const fbAd=(id,{head='Grand opening this Saturday',sub='Free coffee for the first 50 guests',cta='Get directions',spons='Sponsored'}={})=>(x,y,w,h)=>{
+  const p=10,iw=w-2*p,ih=h*.44;
+  return `<g ${font}><circle cx="${x+p+12}" cy="${y+p+12}" r="12" fill="url(#${id}g)"/>
+  <rect x="${x+p+32}" y="${y+p+4}" width="${iw*.42}" height="7" rx="3.5" fill="${INK}" opacity=".85"/>
+  <text x="${x+p+32}" y="${y+p+24}" font-size="9" fill="${MUTE}">${spons}</text>
+  <rect x="${x+p}" y="${y+p+34}" width="${iw*.9}" height="6" rx="3" fill="${C3}"/><rect x="${x+p}" y="${y+p+46}" width="${iw*.6}" height="6" rx="3" fill="${C3}"/>
+  <rect x="${x}" y="${y+p+62}" width="${w}" height="${ih}" fill="url(#${id}g)"/>
+  <circle cx="${x+w*.78}" cy="${y+p+62+ih*.32}" r="${ih*.22}" fill="#fff" opacity=".18"/><circle cx="${x+w*.88}" cy="${y+p+62+ih*.7}" r="${ih*.12}" fill="#000" opacity=".12"/>
+  <text x="${x+p+4}" y="${y+p+62+ih*.42}" font-size="${Math.max(13,w*.075)}" font-weight="800" fill="#141005" letter-spacing="-.5">${head.split('|')[0]}</text>
+  <text x="${x+p+4}" y="${y+p+62+ih*.42+w*.085}" font-size="${Math.max(13,w*.075)}" font-weight="800" fill="#141005" letter-spacing="-.5">${head.split('|')[1]||''}</text>
+  <rect x="${x}" y="${y+p+62+ih}" width="${w}" height="44" fill="${C2}"/>
+  <text x="${x+p}" y="${y+p+62+ih+19}" font-size="9" fill="${MUTE}">${sub}</text>
+  <rect x="${x+w-p-78}" y="${y+p+62+ih+12}" width="78" height="22" rx="6" fill="${C3}"/><text x="${x+w-p-39}" y="${y+p+62+ih+27}" font-size="9" font-weight="700" fill="${INK}" text-anchor="middle">${cta}</text>
+  <g fill="${MUTE}" font-size="9"><text x="${x+p}" y="${y+p+62+ih+66}">1.2K reactions</text><text x="${x+w-p}" y="${y+p+62+ih+66}" text-anchor="end">84 comments · 31 shares</text></g></g>`};
+const bars=(x,y,w,h,vals,id)=>{const n=vals.length,bw=w/n*.62;return vals.map((v,i)=>`<rect x="${x+i*w/n+(w/n-bw)/2}" y="${y+h-h*v}" width="${bw}" height="${h*v}" rx="3" fill="url(#${id}gv)" opacity="${.45+.55*i/(n-1)}"/>`).join('')};
+const line=(x,y,w,h,vals)=>{const pts=vals.map((v,i)=>`${x+i*w/(vals.length-1)},${y+h-h*v}`).join(' ');return `<polyline points="${pts}" fill="none" stroke="${G2}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x+w}" cy="${y+h-h*vals[vals.length-1]}" r="4.5" fill="${G2}"/>`};
 
-const svc=[
- ['M3 11l18-8-8 18-2-8-8-2z','Meta ads','Facebook and Instagram ads built, tested and tuned weekly. Political ads authorized and disclosed.'],
- ['M4 5h16v14H4zM4 10h16M9 5v14','Content calendar','Posts, carousels and short video for every week, checked so no day is crowded or empty.'],
- ['M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5','Audience research','What your audience asks, worries about and shares, in a one-page brief each month.'],
- ['M4 19V9M10 19V5M16 19v-7M22 19H2','Weekly reporting','Reach, clicks, cost per click and sign-ups in plain numbers, with what to change next.'],
- ['M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z','Campaign compliance','Meta authorization, &ldquo;Paid for by&rdquo; disclaimers and pre-election cut-off dates handled.'],
- ['M5 13l4 4L19 7','You approve','Every post and ad reaches your phone first. Approve, edit or reject in one tap.']
+const build={
+ 'meta-ads':(W,H)=>{const id='v'+(VZ++);const ph=H*.92,pw=ph*.52;const px=W*.5-pw*.78,py=H*.06;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example Facebook ad on a phone with reach and click-through stats">${defs(id)}${bg(id,W,H)}
+  ${phone(px,py,pw,ph+H*.2,id,fbAd(id,{head:'Grand opening|this Saturday'}))}
+  ${chip(px+pw+W*.04,H*.16,W*.25,'Reach this week','12,480',id)}
+  ${chip(px+pw+W*.04,H*.16+72,W*.25,'Click-through rate','2.1%',id)}
+  <g filter="url(#${id}sh)"><rect x="${px+pw+W*.04}" y="${H*.16+144}" width="${W*.25}" height="${H*.3}" rx="14" fill="${C1}" stroke="${C3}"/>${bars(px+pw+W*.04+14,H*.16+156,W*.25-28,H*.3-26,[.3,.42,.38,.55,.62,.78,.92],id)}</g>
+  ${tag(16,H-36,'EXAMPLE')}</svg>`},
+ 'social-content':(W,H)=>{const id='v'+(VZ++);const s=Math.min(W*.13,H*.24),gx=W*.08,gy=H*.12,gap=7;
+  const tiles=[0,1,2,3,4,5,6,7,8].map(i=>{const c=i%3,r=(i/3)|0,x=gx+c*(s+gap),y=gy+r*(s+gap);
+   const k=i%4;return `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="8" fill="${k===0?`url(#${id}g)`:k===1?C2:k===2?'#0e0e10':C3}"/>`+
+   (k===0?`<text x="${x+s/2}" y="${y+s/2+5}" text-anchor="middle" ${font} font-size="${s*.16}" font-weight="800" fill="#141005">NEW</text>`:k===1?`<circle cx="${x+s/2}" cy="${y+s/2}" r="${s*.22}" fill="none" stroke="${G}" stroke-width="2"/><path d="M${x+s/2-5} ${y+s/2-7}l12 7-12 7z" fill="${G}"/>`:k===2?`<rect x="${x+s*.18}" y="${y+s*.3}" width="${s*.64}" height="6" rx="3" fill="${G}"/><rect x="${x+s*.18}" y="${y+s*.46}" width="${s*.44}" height="6" rx="3" fill="${MUTE}"/><rect x="${x+s*.18}" y="${y+s*.62}" width="${s*.54}" height="6" rx="3" fill="${MUTE}"/>`:`<path d="M${x+s*.15} ${y+s*.8}L${x+s*.4} ${y+s*.5}L${x+s*.58} ${y+s*.68}L${x+s*.85} ${y+s*.35}" stroke="${G2}" stroke-width="3" fill="none" stroke-linejoin="round"/>`)}).join('');
+  const cx=gx+3*(s+gap)+W*.06,cw=W-cx-W*.06,days=['Mon','Tue','Wed','Thu','Fri'];
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example Instagram grid and a weekly posting calendar">${defs(id)}${bg(id,W,H)}
+  <g filter="url(#${id}sh)">${tiles}</g>
+  <g filter="url(#${id}sh)" ${font}><rect x="${cx}" y="${gy}" width="${cw}" height="${3*s+2*gap}" rx="16" fill="${C1}" stroke="${C3}"/>
+  <text x="${cx+18}" y="${gy+28}" font-size="13" font-weight="700" fill="${INK}">This week</text>
+  ${days.map((d,i)=>{const y=gy+46+i*((3*s+2*gap-60)/5);return `<text x="${cx+18}" y="${y+16}" font-size="11" fill="${MUTE}" font-weight="600">${d}</text><rect x="${cx+56}" y="${y+4}" width="${(cw-74)*[.7,.5,.85,.6,.75][i]}" height="16" rx="8" fill="${i===3?G:C3}"/>${i===3?`<text x="${cx+66}" y="${y+16}" font-size="9.5" font-weight="700" fill="#141005">Reel · 6:30 pm</text>`:''}`}).join('')}</g>
+  ${tag(16,H-36,'EXAMPLE')}</svg>`},
+ 'ad-strategy':(W,H)=>{const id='v'+(VZ++);const x0=W*.07,y0=H*.12,fw=W*.42,fh=H*.7;
+  const steps=[['Reach','25,000',1],['Clicks','540',.72],['Leads','62',.48],['Customers','14',.28]];
+  const funnel=steps.map((s,i)=>{const w=fw*s[2],x=x0+(fw-w)/2,y=y0+i*fh/4;return `<rect x="${x}" y="${y}" width="${w}" height="${fh/4-8}" rx="10" fill="${i===0?`url(#${id}g)`:i===1?'#b8952c':i===2?GD:'#6b5414'}"/><text x="${x0+fw/2}" y="${y+fh/8+1}" text-anchor="middle" ${font} font-size="12" font-weight="800" fill="#141005">${s[0]} · ${s[1]}</text>`}).join('');
+  const dx=W*.62,dy=H*.5,r=Math.min(W,H)*.17,circ=2*Math.PI*r;
+  const seg=(off,len,col)=>`<circle cx="${dx}" cy="${dy-H*.08}" r="${r}" fill="none" stroke="${col}" stroke-width="${r*.36}" stroke-dasharray="${circ*len} ${circ}" stroke-dashoffset="${-circ*off}" transform="rotate(-90 ${dx} ${dy-H*.08})"/>`;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example ad plan with a sales funnel, budget split and audience">${defs(id)}${bg(id,W,H)}
+  <g filter="url(#${id}sh)">${funnel}</g>
+  <g filter="url(#${id}sh)">${seg(0,.55,G)}${seg(.55,.3,GD)}${seg(.85,.15,C3)}</g>
+  <text x="${dx}" y="${dy-H*.08+6}" text-anchor="middle" ${font} font-size="${r*.34}" font-weight="800" fill="${INK}">$500</text>
+  <g ${font} font-size="11" font-weight="600" fill="${MUTE}"><circle cx="${dx+r*1.45}" cy="${dy-H*.2}" r="5" fill="${G}"/><text x="${dx+r*1.45+12}" y="${dy-H*.2+4}">Ads 55%</text><circle cx="${dx+r*1.45}" cy="${dy-H*.12}" r="5" fill="${GD}"/><text x="${dx+r*1.45+12}" y="${dy-H*.12+4}">Retarget 30%</text><circle cx="${dx+r*1.45}" cy="${dy-H*.04}" r="5" fill="${C3}"/><text x="${dx+r*1.45+12}" y="${dy-H*.04+4}">Testing 15%</text></g>
+  <g ${font} font-size="11" font-weight="600">  ${(()=>{let x=W*.5,out='';['Ages 25–54','10 mi radius','Local food fans'].forEach(t=>{const w=t.length*6.4+22;out+=`<rect x="${x}" y="${H*.8}" width="${w}" height="26" rx="13" fill="${C1}" stroke="${G}" stroke-opacity=".5"/><text x="${x+11}" y="${H*.8+17}" fill="${G2}">${t}</text>`;x+=w+8});return out})()}</g>
+  ${tag(16,H-36,'EXAMPLE')}</svg>`},
+ 'campaign-ads':(W,H)=>{const id='v'+(VZ++);const ph=H*.92,pw=ph*.52;const px=W*.12,py=H*.06;
+  const mx=px+pw+W*.07,mw=W-mx-W*.06,my=H*.12,mh=H*.62;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example local campaign ad on a phone and a district targeting map">${defs(id)}${bg(id,W,H)}
+  ${phone(px,py,pw,ph+H*.2,id,fbAd(id,{head:'Every vote|counts. Nov 4',sub:'Early voting starts this week',cta:'Find my polling place',spons:'Sponsored · Paid for by Sample Campaign'}))}
+  <g filter="url(#${id}sh)"><rect x="${mx}" y="${my}" width="${mw}" height="${mh}" rx="16" fill="${C1}" stroke="${C3}"/>
+  <g stroke="${C3}" stroke-width="1">${[1,2,3,4,5].map(i=>`<line x1="${mx}" x2="${mx+mw}" y1="${my+i*mh/6}" y2="${my+i*mh/6}"/><line y1="${my}" y2="${my+mh}" x1="${mx+i*mw/6}" x2="${mx+i*mw/6}"/>`).join('')}</g>
+  <path d="M${mx+mw*.2} ${my+mh*.3} L${mx+mw*.55} ${my+mh*.16} L${mx+mw*.82} ${my+mh*.34} L${mx+mw*.76} ${my+mh*.74} L${mx+mw*.4} ${my+mh*.84} L${mx+mw*.16} ${my+mh*.62}Z" fill="${G}" fill-opacity=".18" stroke="${G}" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <circle cx="${mx+mw*.5}" cy="${my+mh*.5}" r="9" fill="${G}"/><circle cx="${mx+mw*.5}" cy="${my+mh*.5}" r="20" fill="${G}" fill-opacity=".2"/>
+  <text x="${mx+16}" y="${my+mh-14}" ${font} font-size="11.5" font-weight="700" fill="${G2}">District voters 18+</text></g>
+  ${chip(mx,my+mh+14,mw,'Reached in district','8,920',id)}
+  ${tag(16,H-36,'EXAMPLE')}</svg>`},
+ hero:(W,H)=>{const id='v'+(VZ++);const ph=H*.95,pw=ph*.5,px=W/2-pw/2,py=H*.08;
+  const cw=W*.24,ch=H*.5;
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Example ad on a phone between an ad results chart and an Instagram grid">${defs(id)}
+  <radialGradient id="${id}hg"><stop offset="0" stop-color="${G}" stop-opacity=".16"/><stop offset="1" stop-color="${G}" stop-opacity="0"/></radialGradient><ellipse cx="${W/2}" cy="${H*.55}" rx="${W*.5}" ry="${H*.5}" fill="url(#${id}hg)"/>
+  <g filter="url(#${id}sh)" transform="rotate(-5 ${W*.2} ${H*.5})"><rect x="${W*.06}" y="${H*.22}" width="${cw}" height="${ch}" rx="18" fill="${C1}" stroke="${C3}"/>
+   <text x="${W*.06+20}" y="${H*.22+30}" ${font} font-size="13" font-weight="600" fill="${MUTE}">Weekly reach</text><text x="${W*.06+20}" y="${H*.22+60}" ${font} font-size="26" font-weight="800" fill="${G}">+184%</text>
+   ${bars(W*.06+20,H*.22+76,cw-40,ch-100,[.25,.32,.3,.46,.55,.7,.86,1],id)}</g>
+  <g filter="url(#${id}sh)" transform="rotate(5 ${W*.8} ${H*.5})"><rect x="${W*.7}" y="${H*.22}" width="${cw}" height="${ch}" rx="18" fill="${C1}" stroke="${C3}"/>
+   ${[0,1,2,3,4,5].map(i=>{const s=(cw-48)/3,x=W*.7+18+(i%3)*(s+6),y=H*.22+18+((i/3)|0)*(s+6);return `<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="7" fill="${i%3===0?`url(#${id}g)`:i%2?C3:'#0e0e10'}"/>`}).join('')}
+   <rect x="${W*.7+18}" y="${H*.22+ch-56}" width="${cw-36}" height="36" rx="10" fill="${G}"/><text x="${W*.7+cw/2}" y="${H*.22+ch-33}" text-anchor="middle" ${font} font-size="12" font-weight="800" fill="#141005">Approve post</text></g>
+  ${phone(px,py,pw,ph,id,fbAd(id,{head:'Now booking|for spring'}))}
+  ${tag(W/2-38,H-26,'EXAMPLE')}</svg>`},
+ result:(W,H,k)=>{const id='v'+(VZ++);const kinds=[['Reach','+184%',[.2,.28,.33,.4,.52,.66,.8,1]],['Cost per click','$0.62',[.9,.8,.72,.6,.55,.5,.44,.4]],['Sign-ups','+96',[.1,.2,.26,.4,.47,.6,.78,.9]]][k%3];
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Example results chart">${defs(id)}${bg(id,W,H)}
+  <g filter="url(#${id}sh)" ${font}><rect x="${W*.08}" y="${H*.1}" width="${W*.84}" height="${H*.72}" rx="16" fill="${C1}" stroke="${C3}"/>
+  <text x="${W*.08+20}" y="${H*.1+30}" font-size="13" font-weight="600" fill="${MUTE}">${kinds[0]} · 8 weeks</text><text x="${W*.08+20}" y="${H*.1+64}" font-size="30" font-weight="800" fill="${G}">${kinds[1]}</text>
+  <g stroke="${C3}">${[1,2,3].map(i=>`<line x1="${W*.08+20}" x2="${W*.92-20}" y1="${H*.1+80+i*(H*.72-100)/4}" y2="${H*.1+80+i*(H*.72-100)/4}"/>`).join('')}</g>
+  ${line(W*.08+20,H*.1+84,W*.84-40,H*.72-110,kinds[2])}</g>
+  ${tag(16,H-34,'EXAMPLE')}</svg>`}
+};
+return build;
+})();
+
+/* EDIT HERE: the service list. Change names, prices and what's included as the offer is finalized.
+   price: null shows "Price coming soon". */
+const SERVICES=[
+ {id:'meta-ads',name:'Meta Ads Management',short:'Facebook and Instagram ads built, run and tuned every week.',price:null,
+  intro:'I set up your Facebook and Instagram ads, test a few versions, keep the one that works and report back every week. You pay Meta for the ad spend directly.',
+  incl:[['Ad account set-up','Business Manager, pixel and payment, done right'],['3 to 5 ad versions','Tested so the budget goes to what works'],['Targeting','By location, age and interests'],['Weekly tuning','Budget moved to the best ads'],['Weekly report','Reach, clicks, cost per click, sign-ups'],['You approve every ad','Nothing runs without a yes']],
+  how:[['Free call','We go over your goal and a starting budget.'],['Build','I write and design the ads and send them to your phone.'],['Run and report','Ads go live after you approve. Report every week.']]},
+ {id:'social-content',name:'Social Media Content',short:'Posts, carousels and short videos for your page every week.',price:null,
+  intro:'A steady feed of posts for your Facebook and Instagram pages, written in your voice and planned a week ahead.',
+  incl:[['Weekly posts','Planned so no day is crowded or empty'],['Carousels and graphics','On-brand designs'],['Short video scripts','For reels you film on your phone'],['Captions and hashtags','Written for each platform'],['Scheduling','Posted when your audience is online'],['You approve every post','Approve, edit or reject in one tap']],
+  how:[['Free call','I learn your business, voice and audience.'],['Plan','You get a sample week to react to.'],['Post','Each week\'s batch goes out after you approve it.']]},
+ {id:'ad-strategy',name:'Ad Strategy & Setup',short:'A one-time plan and ad framework you can run yourself.',price:null,
+  intro:'For businesses that want to run their own ads but don\'t know where to start. I build the plan and the set-up, then hand it over.',
+  incl:[['Audience research','Who to target and what they care about'],['Ad framework','Ready-to-use ad templates and copy'],['Account set-up','Business Manager, pixel and tracking'],['Budget plan','How much to spend and where'],['Walkthrough call','I show you how to run it'],['30 days of questions','Message me while you get started']],
+  how:[['Free call','We agree on your goal.'],['Build','I research and build your plan and set-up.'],['Hand-over','A walkthrough call, then it\'s yours.']]},
+ {id:'campaign-ads',name:'Political & Campaign Ads',short:'Ads for school board, city council and local campaigns.',price:null,
+  intro:'Local races are won on name recognition and turnout. I run your page and ads inside the district, from introduction to get-out-the-vote.',
+  incl:[['Meta political ad authorization','Plus the "Paid for by" disclaimer'],['District targeting','Voters 18+ where they live'],['Introduce, persuade, turn out','Ads for each stage of the race'],['Event and RSVP posts','For meet-and-greets and rallies'],['Pre-election cut-off handled','Ads live before Meta\'s deadline'],['Weekly report','Reach in the district, clicks, sign-ups']],
+  how:[['Free call','We go over the race, the district and the calendar.'],['Plan','A season plan with a starting ad budget.'],['Run','Every ad goes out after the campaign approves it.']]}
 ];
-document.getElementById('svc').innerHTML=svc.map(s=>`<div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="${s[0]}"/></svg></div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
-
-const split=[['Research',90],['Finding patterns',90],['Writing angles',75],['Drafting posts and designs',85],['Approval',0],['Scheduling and reports',90]];
-document.getElementById('splitBars').innerHTML=split.map(s=>`<div class="br"><span>${s[0]}</span><div class="tr"><div class="fl" style="width:${s[1]}%"></div></div><b>${s[1]?s[1]+'% AI':'You'}</b></div>`).join('')+'<p class="small mute" style="margin:4px 0 0">Approval stays 100% with your team.</p>';
-
-const ic={r:'M11 4a7 7 0 100 14 7 7 0 000-14zM21 21l-5-5',p:'M4 19V9M10 19V5M16 19v-7M22 19H2',a:'M12 3l2.5 6H21l-5 4 2 7-6-4-6 4 2-7-5-4h6.5z',c:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3',y:'M5 13l4 4L19 7',l:'M4 4v16h16M8 14l4-4 3 3 5-6'};
-const st=[
- ['r','Research','Voter and audience questions, worries, goals','Reads public conversation about your audience: local news, meeting topics, public posts and comments. Lists goals, frustrations, questions and objections.','Monthly insight brief',90],
- ['p','Patterns','Which topics, hooks and formats get reactions','Looks at what competitors and community pages post and which posts get comments and shares, then finds what keeps repeating.','Top 10 patterns, ranked',90],
- ['a','Angles','Specific messages, pressure-tested','Turns patterns into specific angles and drops weak ones. Weak: "Vote for better schools." Strong: "If your child\'s class has 30 kids, here\'s my 90-day plan."','5 to 8 angles a week',75],
- ['c','Create','Posts, carousels, video scripts and ads','Writes and designs each post in your voice for Facebook and Instagram formats, plus ad copy in 3 to 5 versions for testing.','A batch of drafts',85],
- ['y','You approve','One tap on your phone','Every draft is sent to the person you choose. Approve, edit or reject. Edited designs go back into the queue.','Nothing runs without a yes',0],
- ['l','Publish and learn','Schedule, run ads, measure, repeat','Checks the calendar so no day is crowded, schedules approved posts, launches ads and reports results. Next week starts from what worked.','Weekly calendar and report',90]
+/* EDIT HERE: results. Add a real ad screenshot (img: 'file.jpg') and its numbers. */
+const RESULTS=[
+ {img:null,stat:'Reach',label:'How many people in your area saw the ads. Real client numbers go here.'},
+ {img:null,stat:'Cost per click',label:'What each visit to your page or site costs. Real client numbers go here.'},
+ {img:null,stat:'Sign-ups',label:'Calls, RSVPs or sign-ups the ads brought in. Real client numbers go here.'}
 ];
-const svg=k=>`<svg viewBox="0 0 24 24"><path d="${ic[k]}"/></svg>`;
-document.getElementById('stations').insertAdjacentHTML('beforeend',st.map(s=>`<div class="st${s[0]==='y'?' you':''}"><div class="dot">${svg(s[0])}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join(''));
-document.getElementById('steps').innerHTML=st.map((s,i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${s[1]}</h3><p>${s[3]}</p>${s[5]?`<div class="mix"><i style="width:${s[5]}%"></i><em style="width:${100-s[5]}%"></em></div><div class="key"><span><i style="background:var(--gold)"></i>AI ${s[5]}%</span><span><i style="background:#3A3833"></i>Your team ${100-s[5]}%</span></div>`:`<div class="mix"><em style="width:100%"></em></div><div class="key"><span><i style="background:#3A3833"></i>Your team 100%</span></div>`}</div><div class="out"><b>You get</b>${s[4]}</div></div>`).join('')+'<p class="small mute">AI and team shares are our planned split per step, an estimate.</p>';
 
-const wk=[['Monday','Research and pattern update from last week\'s results.'],['Tuesday','New angles chosen and pressure-tested.'],['Wednesday','Posts, designs and ad versions drafted.'],['Thursday','Batch sent to your phone. You approve, edit or reject.'],['Friday','Approved posts scheduled, ads launched, report sent.']];
-document.getElementById('week').innerHTML=wk.map(d=>`<div class="day"><b>${d[0]}</b><p>${d[1]}</p></div>`).join('');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const priceTxt=s=>s.price?esc(s.price):'Price coming soon';
+const ph=(t,cls='')=>`<div class="ph ${cls}">${esc(t)}</div>`;
+const card=s=>`<a class="scard" href="#${s.id}"><div class="vis">${V[s.id](640,360)}</div><div class="body"><h3>${esc(s.name)}</h3><p>${esc(s.short)}</p><div class="foot"><span class="price">${priceTxt(s)}</span><span class="go">View</span></div></div></a>`;
+const rcard=(r,i)=>`<div class="rcard">${r.img?`<img src="${esc(r.img)}" alt="">`:`<div class="vis sq">${V.result(400,400,i)}</div>`}<div class="body"><b>${esc(r.stat)}</b><span>${esc(r.label)}</span></div></div>`;
 
-/* welcome picture: phone with ad + rising chart */
-const bars=[22,30,28,41,47,55,63,72,84];
-const hb=bars.map((v,i)=>{const x=360+i*34,h=v*2.6;return `<rect x="${x}" y="${340-h}" width="22" height="${h}" rx="4" fill="url(#gg)" opacity="${.55+i*.05}"/>`}).join('');
-const pts=bars.map((v,i)=>`${371+i*34},${330-v*2.6}`).join(' ');
-document.getElementById('heroArt').innerHTML=`<svg viewBox="0 0 680 468" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A phone showing a sample ad beside a rising results chart">
-<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C866"/><stop offset="1" stop-color="#C9A233"/></linearGradient></defs>
-<g stroke="#ECE6D3" stroke-width="1">${[120,180,240,300].map(y=>`<line x1="350" x2="660" y1="${y}" y2="${y}"/>`).join('')}</g>
-<line x1="350" x2="660" y1="340" y2="340" stroke="#CFC8B4" stroke-width="2"/>
-${hb}
-<polyline points="${pts}" fill="none" stroke="#151515" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="${371+8*34}" cy="${330-84*2.6}" r="7" fill="#fff" stroke="#151515" stroke-width="3"/>
-<g font-family="Sora,sans-serif"><text x="350" y="388" fill="#56534C" font-size="17">Weekly reach, sample campaign</text>
-<text x="350" y="78" fill="#8A6A12" font-size="40" font-weight="800">+282%</text><text x="350" y="104" fill="#56534C" font-size="16">reach, week 1 to week 9 (sample)</text></g>
-<ellipse cx="170" cy="440" rx="120" ry="12" fill="#8A6A12" opacity=".15"/>
-<rect x="60" y="34" width="220" height="400" rx="30" fill="#151515"/>
-<rect x="72" y="48" width="196" height="372" rx="20" fill="#FFFFFF"/>
-<circle cx="96" cy="78" r="12" fill="#D4AF37"/><rect x="116" y="70" width="80" height="8" rx="4" fill="#151515" opacity=".8"/><rect x="116" y="83" width="54" height="6" rx="3" fill="#56534C" opacity=".5"/>
-<text x="86" y="112" fill="#56534C" font-family="Inter,sans-serif" font-size="11">Sponsored &middot; Paid for by sample</text>
-<rect x="86" y="122" width="168" height="150" rx="10" fill="url(#gg)"/>
-<g fill="#FFFFFF" opacity=".9"><circle cx="170" cy="176" r="26"/><rect x="132" y="206" width="76" height="52" rx="26"/></g>
-<rect x="86" y="284" width="150" height="9" rx="4" fill="#151515" opacity=".8"/><rect x="86" y="300" width="120" height="7" rx="3" fill="#56534C" opacity=".45"/>
-<rect x="86" y="322" width="168" height="34" rx="9" fill="#D4AF37"/><text x="170" y="344" text-anchor="middle" fill="#151515" font-family="Inter,sans-serif" font-size="13" font-weight="700">Learn more</text>
-<g font-family="Inter,sans-serif" font-size="12" fill="#56534C"><text x="86" y="384">1.9K likes</text><text x="254" y="384" text-anchor="end">214 shares</text></g>
-<rect x="206" y="148" width="118" height="54" rx="12" fill="#FFFFFF" stroke="#D4AF37" stroke-width="2"/>
-<text x="265" y="172" text-anchor="middle" fill="#8A6A12" font-family="Sora,sans-serif" font-size="18" font-weight="800">2.4% CTR</text>
-<text x="265" y="191" text-anchor="middle" fill="#56534C" font-family="Inter,sans-serif" font-size="11">sample ad</text>
-</svg>`;
+document.getElementById('homeSvc').innerHTML=SERVICES.map(card).join('');
+document.getElementById('allSvc').innerHTML=SERVICES.map(card).join('');
+document.getElementById('homeRes').innerHTML=RESULTS.slice(0,3).map(rcard).join('');
+document.getElementById('allRes').innerHTML=RESULTS.map(rcard).join('');
+document.getElementById('ddm').innerHTML=SERVICES.map(s=>`<a href="#${s.id}" data-nav="${s.id}"><b>${esc(s.name)}</b><span>${esc(s.short)}</span></a>`).join('')+'<a href="#services"><b>All services</b><span>See them side by side</span></a>';
+document.getElementById('fSvc').insertAdjacentHTML('beforeend',SERVICES.map(s=>`<a href="#${s.id}">${esc(s.name)}</a>`).join(''));
+document.getElementById('ty').innerHTML=SERVICES.map(s=>`<option>${esc(s.name)}</option>`).join('')+'<option>Not sure yet</option>';
+document.getElementById('svcViews').innerHTML=SERVICES.map(s=>`<div data-view="${s.id}">
+ <section class="shero"><div class="wrap"><div class="crumb"><a href="#services">Services</a> / ${esc(s.name)}</div><div class="grid">
+  <div><h1>${esc(s.name)}</h1><p class="lead">${esc(s.intro)}</p>
+   <div class="pricebox"><div><small>Price</small><b>${priceTxt(s)}</b></div><span class="sp"></span><a class="btn gold" href="#contact" data-pick="${esc(s.name)}">Book a free call</a></div></div>
+  <div class="vis box">${V[s.id](640,480)}</div></div></div></section>
+ <section class="blk" style="padding-top:40px"><div class="wrap"><span class="eyebrow">What's included</span><h2 class="h2" style="margin-bottom:28px">Everything you get.</h2>
+  <ul class="incl">${s.incl.map(i=>`<li>${esc(i[0])}<span>${esc(i[1])}</span></li>`).join('')}</ul></div></section>
+ <section class="blk alt"><div class="wrap"><span class="eyebrow">How it works</span><h2 class="h2" style="margin-bottom:28px">Three steps.</h2>
+  <div class="steps">${s.how.map((h,i)=>`<div class="step"><div class="n">${i+1}</div><h3>${esc(h[0])}</h3><p>${esc(h[1])}</p></div>`).join('')}</div></div></section>
+ <section class="blk"><div class="wrap"><span class="eyebrow">Results</span><h2 class="h2" style="margin-bottom:28px">What we track every week.</h2>
+  <div class="gallery">${[0,1,2].map(i=>`<div class="vis sq">${V.result(400,400,i)}</div>`).join('')}</div>
+  <div class="cta" style="margin-top:56px"><h2 class="h2">Want this for your business?</h2><p>Free 30-minute call, no obligation.</p><div class="row"><a class="btn gold" href="#contact" data-pick="${esc(s.name)}">Book a free call</a></div></div>
+  <h3 style="margin:56px 0 16px;font-size:18px">Other services</h3>
+  <div class="others">${SERVICES.filter(o=>o.id!==s.id).map(o=>`<a href="#${o.id}">${esc(o.name)}</a>`).join('')}</div></div></section>
+</div>`).join('');
+document.getElementById('heroVis').innerHTML=V.hero(1100,460);
+document.getElementById('yr').textContent=new Date().getFullYear();
 
-/* approval demo */
-const stEl=document.getElementById('st');
-document.querySelectorAll('.acts button').forEach(b=>b.addEventListener('click',()=>{stEl.textContent=b.dataset.a}));
+/* pre-pick the service on the form */
+document.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)document.getElementById('ty').value=a.dataset.pick});
 
-/* contact form */
+/* dropdown + phone menu */
+const hdr=document.getElementById('hdr'),mb=document.getElementById('menuBtn'),dd=document.getElementById('dd'),ddBtn=document.getElementById('ddBtn');
+const closeAll=()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false');dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+ddBtn.addEventListener('click',e=>{e.stopPropagation();const o=dd.classList.toggle('open');ddBtn.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{if(!dd.contains(e.target)){dd.classList.remove('open');ddBtn.setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',closeAll));
+
+/* contact form (mailto) */
 const TO='nimoh.joshua@gmail.com';
-const NETLIFY=false; /* true in the Netlify copy: the form posts to Netlify Forms, which emails TO */
-const fm=document.getElementById('f');
-fm.addEventListener('submit',async e=>{e.preventDefault();
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
   const g=id=>document.getElementById(id).value.trim();const n=g('nm'),em=g('em'),ty=g('ty'),ms=g('ms');
-  const ok=document.getElementById('ok');const sb=fm.querySelector('button[type=submit]');
-  if(NETLIFY){
-    sb.disabled=true;sb.textContent='Sending...';
-    try{
-      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(fm)).toString()});
-      if(!r.ok)throw new Error(r.status);
-      ok.style.display='block';ok.textContent=`Thanks${n?', '+n:''}. Your message was sent. We'll reply to ${em} soon.`;
-      fm.reset();sb.textContent='Sent';return;
-    }catch(_){sb.disabled=false;sb.textContent='Request my plan'}
-  }
-  const body=`Name: ${n}\nEmail: ${em}\nPromoting: ${ty}\n\n${ms}`;
-  const href=`mailto:${TO}?subject=${encodeURIComponent('Plan request from '+(n||'website visitor'))}&body=${encodeURIComponent(body)}`;
-  const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-  ok.style.display='block';
-  ok.innerHTML='';const p=document.createElement('p');p.textContent=`Thanks${n?', '+n:''}. Your email app should open with the message ready to send to ${TO}. If it didn't open, copy your message and email it to us.`;
-  const b=document.createElement('button');b.type='button';b.className='btn sec';b.textContent='Copy message';
+  const body=`Name: ${n}\nEmail: ${em}\nService: ${ty}\n\n${ms}`;
+  const a=document.createElement('a');a.href=`mailto:${TO}?subject=${encodeURIComponent('Call request from '+(n||'website visitor'))}&body=${encodeURIComponent(body)}`;
+  a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  const ok=document.getElementById('ok');ok.style.display='block';ok.innerHTML='';
+  const p=document.createElement('p');p.textContent=`Thanks${n?', '+n:''}. Your email app should open with the message ready to send to ${TO}. If it didn't, copy your message and email it to me.`;
+  const b=document.createElement('button');b.type='button';b.className='btn line sm';b.textContent='Copy message';
   b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(`To: ${TO}\n${body}`);b.textContent='Copied'}catch(_){b.textContent='Copy failed, select the text above'}});
   ok.append(p,b)});
 
-/* phone menu */
-const nav=document.getElementById('nav'),mb=document.getElementById('menuBtn');
-mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
-document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
-
-/* nav height for the one-screen welcome */
-const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');
-const navRo=new ResizeObserver(setH);navRo.observe(nav);
-
-/* hash routing: one view per page */
-const views=[...document.querySelectorAll('[data-view]')];
-const names=views.map(v=>v.dataset.view);
-const navLinks=[...document.querySelectorAll('[data-nav]')];
+/* hash routing */
+const views=[...document.querySelectorAll('[data-view]')],names=views.map(v=>v.dataset.view);
+const svcIds=SERVICES.map(s=>s.id);
 const route=()=>{const h=location.hash.slice(1);const v=names.includes(h)?h:'home';
   views.forEach(x=>x.classList.toggle('show',x.dataset.view===v));
-  navLinks.forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
-  document.body.classList.toggle('home',v==='home');
+  document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));
+  ddBtn.classList.toggle('on',v==='services'||svcIds.includes(v));
+  const svc=SERVICES.find(s=>s.id===v);
+  document.title=v==='home'?'Geek Marketing':(svc?svc.name:v[0].toUpperCase()+v.slice(1))+' | Geek Marketing';
   window.scrollTo(0,0)};
-window.addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route();
 }
 </script>
 </body>
